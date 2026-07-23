@@ -1,0 +1,2741 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS INFINITY CORPORATION — ERP/CRM Inteligente para Constructoras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:        #0B2A45;
+    --navy-2:      #123A5C;
+    --navy-3:      #0E3350;
+    --concrete:    #EDE7DD;
+    --concrete-2:  #E2DACB;
+    --concrete-line:#CFC4AC;
+    --ink:         #1E2A32;
+    --ink-soft:    #4B5A63;
+    --amber:       #C6862E;
+    --amber-light: #E3A857;
+    --blueline:    #6C9BC2;
+    --blueline-soft: rgba(108,155,194,.28);
+    --green:       #3F7A5C;
+    --red:         #B5482E;
+    --font-display: 'Big Shoulders Display', sans-serif;
+    --font-body: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--concrete);
+    color:var(--ink);
+    font-family:var(--font-body);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  a[data-goto]{ cursor:pointer; }
+  img,svg{display:block;max-width:100%;}
+
+  ::selection{background:var(--amber-light);color:var(--navy);}
+
+  /* ---------- Sistema de pantallas (una vista a la vez, sin scroll de página) ---------- */
+  .screen{ display:none; }
+  .screen.active{ display:block; }
+
+  .titleblock nav a.active,
+  .phase-nav a.active{
+    color:#fff;
+  }
+  .phase-nav a.active{
+    border-bottom-color:var(--amber);
+    background:var(--concrete-2);
+  }
+  .titleblock nav a.active{
+    background:rgba(255,255,255,.08);
+  }
+
+  /* ---------- Título / Cartucho de plano ---------- */
+  .titleblock{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:stretch;
+    background:var(--navy);
+    border-bottom:2px solid var(--amber);
+    font-family:var(--font-mono);
+    font-size:.72rem;
+    letter-spacing:.04em;
+    color:#CFE0EE;
+  }
+  .titleblock .mark{
+    display:flex; align-items:center; gap:.6rem;
+    padding:.7rem 1.1rem;
+    border-right:1px solid rgba(255,255,255,.15);
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:1.05rem;
+    letter-spacing:.02em;
+    color:#fff;
+    white-space:nowrap;
+  }
+  .titleblock .mark .infinity{
+    color:var(--amber-light);
+    font-size:1.2rem;
+    transform:translateY(-1px);
+  }
+  .titleblock nav{
+    display:flex; flex:1;
+    overflow-x:auto;
+  }
+  .titleblock nav a{
+    display:flex; align-items:center;
+    padding:.7rem 1rem;
+    text-decoration:none;
+    color:#AEC6DA;
+    border-right:1px solid rgba(255,255,255,.08);
+    white-space:nowrap;
+    transition:color .15s, background .15s;
+  }
+  .titleblock nav a:hover{ color:#fff; background:rgba(255,255,255,.05); }
+  .titleblock .fields{
+    display:flex;
+    margin-left:auto;
+  }
+  .titleblock .fields div{
+    padding:.7rem 1rem;
+    border-left:1px solid rgba(255,255,255,.15);
+    white-space:nowrap;
+  }
+  .titleblock .fields span{ color:var(--amber-light); }
+
+  @media (max-width:820px){
+    .titleblock .fields{display:none;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    background:
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-3) 100%);
+    color:#EAF1F7;
+    overflow:hidden;
+    padding:5.5rem 6vw 4rem;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(var(--blueline-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--blueline-soft) 1px, transparent 1px);
+    background-size:42px 42px;
+    mask-image:radial-gradient(ellipse at 30% 20%, black 40%, transparent 85%);
+    opacity:.55;
+  }
+  .hero-inner{
+    position:relative;
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:3rem;
+    align-items:center;
+    max-width:1280px;
+    margin:0 auto;
+  }
+  .hero .eyebrow{
+    font-family:var(--font-mono);
+    font-size:.78rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--amber-light);
+    display:flex; align-items:center; gap:.6rem;
+    margin-bottom:1.1rem;
+  }
+  .hero .eyebrow::before{
+    content:"";
+    width:26px; height:1px; background:var(--amber-light);
+  }
+  .hero h1{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(2.6rem, 5vw, 4.6rem);
+    line-height:.98;
+    letter-spacing:.01em;
+    margin:0 0 1.3rem;
+    text-transform:uppercase;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--amber-light);
+  }
+  .hero p.lead{
+    font-size:1.05rem;
+    line-height:1.65;
+    color:#C6D6E4;
+    max-width:46ch;
+    margin:0 0 2rem;
+  }
+  .hero .cta-row{ display:flex; gap:.9rem; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:.88rem;
+    padding:.85rem 1.5rem;
+    border-radius:2px;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:.5rem;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:hover{ transform:translateY(-1px); }
+  .btn-primary{ background:var(--amber); color:var(--navy); }
+  .btn-primary:hover{ background:var(--amber-light); }
+  .btn-ghost{ border-color:rgba(255,255,255,.35); color:#EAF1F7; background:transparent; }
+  .btn-ghost:hover{ border-color:#fff; background:rgba(255,255,255,.06); }
+
+  /* Signature: blueprint house + curve */
+  .blueprint-fig{
+    position:relative;
+    border:1px solid var(--blueline-soft);
+    padding:1.2rem;
+    background:rgba(255,255,255,.02);
+  }
+  .blueprint-fig figcaption{
+    font-family:var(--font-mono);
+    font-size:.65rem;
+    letter-spacing:.08em;
+    color:var(--blueline);
+    text-transform:uppercase;
+    margin-top:.6rem;
+    display:flex;
+    justify-content:space-between;
+  }
+
+  /* ---------- Sección genérica ---------- */
+  .section-head{
+    max-width:760px;
+    margin:0 auto 2.6rem;
+    padding:0 6vw;
+    text-align:left;
+  }
+  .band{
+    padding:5rem 0 2rem;
+  }
+  .band-title{
+    font-family:var(--font-mono);
+    font-size:.78rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--amber);
+    margin:0 0 .7rem;
+  }
+  .band h2{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(1.8rem,3.2vw,2.6rem);
+    text-transform:uppercase;
+    margin:0 0 .8rem;
+    color:var(--navy);
+  }
+  .band p.desc{ color:var(--ink-soft); font-size:1rem; line-height:1.6; max-width:62ch; }
+
+  /* ---------- Navegación de fases ---------- */
+  .phase-nav{
+    position:sticky; top:44px; z-index:40;
+    background:var(--concrete);
+    border-bottom:1px solid var(--concrete-line);
+    display:flex;
+    overflow-x:auto;
+  }
+  .phase-nav a{
+    font-family:var(--font-mono);
+    font-size:.75rem;
+    letter-spacing:.06em;
+    text-decoration:none;
+    color:var(--ink-soft);
+    padding:.9rem 1.3rem;
+    white-space:nowrap;
+    border-right:1px solid var(--concrete-line);
+    border-bottom:2px solid transparent;
+    transition:color .15s, border-color .15s;
+  }
+  .phase-nav a:hover{ color:var(--navy); border-bottom-color:var(--amber); }
+  .phase-nav a b{ color:var(--amber); font-weight:600; margin-right:.4rem; }
+
+  /* ---------- Fase (contenedor) ---------- */
+  .fase{
+    max-width:1280px;
+    margin:0 auto;
+    padding:0 6vw 5rem;
+    scroll-margin-top:96px;
+  }
+  .fase-header{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:1.6rem 2rem;
+    align-items:end;
+    border-bottom:1px solid var(--concrete-line);
+    padding-bottom:1.6rem;
+    margin-bottom:2.4rem;
+  }
+  .fase-num{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:5.2rem;
+    line-height:.8;
+    color:transparent;
+    -webkit-text-stroke:1.5px var(--navy);
+  }
+  .fase-titles .fase-tag{
+    font-family:var(--font-mono);
+    font-size:.72rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--amber);
+    display:block;
+    margin-bottom:.35rem;
+  }
+  .fase-titles h2{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(1.9rem,3vw,2.9rem);
+    text-transform:uppercase;
+    margin:0 0 .5rem;
+    color:var(--navy);
+  }
+  .fase-titles p{
+    color:var(--ink-soft);
+    max-width:66ch;
+    line-height:1.6;
+    margin:0;
+  }
+
+  /* ---------- Módulos ---------- */
+  .modules-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(270px,1fr));
+    gap:1.1rem;
+    margin-bottom:2.6rem;
+  }
+  .module-card{
+    background:#fff;
+    border:1px solid var(--concrete-line);
+    border-top:3px solid var(--navy);
+    padding:1.4rem 1.3rem 1.5rem;
+  }
+  .module-card .m-eyebrow{
+    font-family:var(--font-mono);
+    font-size:.68rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:.5rem;
+  }
+  .module-card h3{
+    font-family:var(--font-body);
+    font-weight:700;
+    font-size:1.08rem;
+    margin:0 0 .55rem;
+    color:var(--navy);
+  }
+  .module-card p{
+    font-size:.9rem;
+    line-height:1.55;
+    color:var(--ink-soft);
+    margin:0 0 .9rem;
+  }
+  .module-card .ai-tag{
+    display:flex;
+    gap:.5rem;
+    align-items:flex-start;
+    font-size:.8rem;
+    line-height:1.5;
+    background:var(--concrete);
+    border-left:2px solid var(--amber);
+    padding:.55rem .7rem;
+    color:var(--ink);
+  }
+  .module-card .ai-tag b{ color:var(--amber); font-family:var(--font-mono); font-size:.68rem; letter-spacing:.05em; }
+
+  /* ---------- Bloque de ejemplo ---------- */
+  .example-block{
+    border:1px solid var(--concrete-line);
+    background:#fff;
+  }
+  .example-block .ex-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:.9rem 1.2rem;
+    background:var(--navy);
+    color:#fff;
+  }
+  .example-block .ex-head .ex-label{
+    font-family:var(--font-mono);
+    font-size:.7rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--amber-light);
+  }
+  .example-block .ex-head .ex-title{ font-weight:600; font-size:.92rem; }
+  .example-block .ex-dots span{
+    display:inline-block; width:8px; height:8px; border-radius:50%;
+    background:rgba(255,255,255,.3); margin-left:5px;
+  }
+  .example-block .ex-body{ padding:1.6rem; }
+
+  /* ===================== FASE 01: simulador ===================== */
+  .sim-grid{
+    display:grid;
+    grid-template-columns:280px 1fr;
+    gap:1.6rem;
+  }
+  @media (max-width:760px){ .sim-grid{grid-template-columns:1fr;} }
+
+  .sim-controls label{
+    display:block;
+    font-family:var(--font-mono);
+    font-size:.7rem;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:1rem 0 .3rem;
+  }
+  .sim-controls label:first-child{ margin-top:0; }
+  .sim-controls input[type=number], .sim-controls select{
+    width:100%;
+    font-family:var(--font-mono);
+    font-size:.95rem;
+    padding:.55rem .6rem;
+    border:1px solid var(--concrete-line);
+    background:var(--concrete);
+    color:var(--ink);
+  }
+  .sim-controls input[type=range]{ width:100%; accent-color:var(--amber); }
+  .sim-controls .range-val{ font-family:var(--font-mono); font-size:.78rem; color:var(--navy); float:right; }
+
+  .sim-summary{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--concrete-line);
+    border:1px solid var(--concrete-line);
+    margin-bottom:1.2rem;
+  }
+  .sim-summary div{
+    background:#fff; padding:.9rem 1rem;
+  }
+  .sim-summary .label{
+    font-family:var(--font-mono); font-size:.65rem; letter-spacing:.06em;
+    text-transform:uppercase; color:var(--ink-soft); margin-bottom:.3rem;
+  }
+  .sim-summary .value{ font-family:var(--font-mono); font-size:1.2rem; color:var(--navy); font-weight:600; }
+  .sim-summary .value.amber{ color:var(--amber); }
+
+  table.amort{
+    width:100%;
+    border-collapse:collapse;
+    font-family:var(--font-mono);
+    font-size:.82rem;
+  }
+  table.amort thead th{
+    text-align:right;
+    font-weight:600;
+    font-size:.68rem;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:#fff;
+    background:var(--navy);
+    padding:.55rem .7rem;
+  }
+  table.amort thead th:first-child, table.amort td:first-child{ text-align:left; }
+  table.amort td{
+    text-align:right;
+    padding:.5rem .7rem;
+    border-bottom:1px solid var(--concrete-line);
+  }
+  table.amort tbody tr:nth-child(even){ background:var(--concrete); }
+  table.amort tfoot td{
+    font-weight:700; border-top:2px solid var(--navy); background:#fff;
+  }
+
+  /* CRM kanban */
+  .kanban{ display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-top:1.6rem; }
+  @media (max-width:900px){ .kanban{grid-template-columns:repeat(2,1fr);} }
+  .kanban-col h4{
+    font-family:var(--font-mono); font-size:.72rem; letter-spacing:.05em;
+    text-transform:uppercase; color:var(--ink-soft); margin:0 0 .7rem;
+    padding-bottom:.5rem; border-bottom:2px solid var(--amber);
+  }
+  .lead-card{
+    background:var(--concrete);
+    border:1px solid var(--concrete-line);
+    padding:.7rem .8rem;
+    margin-bottom:.7rem;
+    font-size:.82rem;
+  }
+  .lead-card .name{ font-weight:600; color:var(--navy); margin-bottom:.25rem; }
+  .lead-card .meta{ color:var(--ink-soft); font-family:var(--font-mono); font-size:.72rem; }
+  .lead-card .score{
+    display:inline-block; margin-top:.4rem;
+    font-family:var(--font-mono); font-size:.68rem;
+    padding:.15rem .5rem; border-radius:2px;
+    background:var(--navy); color:#fff;
+  }
+
+  /* ===================== FASE 02: cobranza ===================== */
+  table.cobranza{ width:100%; border-collapse:collapse; font-size:.85rem; }
+  table.cobranza thead th{
+    text-align:left; font-family:var(--font-mono); font-size:.68rem;
+    letter-spacing:.05em; text-transform:uppercase; color:#fff;
+    background:var(--navy); padding:.6rem .8rem;
+  }
+  table.cobranza td{ padding:.65rem .8rem; border-bottom:1px solid var(--concrete-line); }
+  table.cobranza tbody tr:hover{ background:var(--concrete); }
+  .badge{
+    font-family:var(--font-mono); font-size:.68rem; letter-spacing:.03em;
+    padding:.22rem .55rem; border-radius:2px; color:#fff; white-space:nowrap;
+  }
+  .badge.ok{ background:var(--green); }
+  .badge.warn{ background:var(--amber); color:var(--navy); }
+  .badge.late{ background:#C97A3A; }
+  .badge.crit{ background:var(--red); }
+
+  /* ===================== FASE 03: IA ===================== */
+  .ai-grid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.4rem; }
+  @media (max-width:900px){ .ai-grid{grid-template-columns:1fr;} }
+  .ai-panel{ border:1px solid var(--concrete-line); padding:1.2rem; background:var(--concrete); }
+  .ai-panel h4{
+    font-family:var(--font-mono); font-size:.72rem; letter-spacing:.06em;
+    text-transform:uppercase; color:var(--ink-soft); margin:0 0 1rem;
+  }
+  .gauge-wrap{ text-align:center; }
+  .gauge-num{ font-family:var(--font-display); font-weight:800; font-size:2.4rem; color:var(--navy); }
+  .gauge-sub{ font-family:var(--font-mono); font-size:.72rem; color:var(--green); }
+
+  .chat-bubble{
+    padding:.6rem .8rem; border-radius:4px; font-size:.82rem; margin-bottom:.55rem;
+    max-width:88%; line-height:1.4;
+  }
+  .chat-bubble.bot{ background:var(--navy); color:#fff; }
+  .chat-bubble.user{ background:#fff; border:1px solid var(--concrete-line); margin-left:auto; }
+
+  .risk-row{ display:flex; align-items:center; gap:.7rem; font-size:.8rem; margin-bottom:.65rem; }
+  .risk-row .rname{ width:9ch; font-family:var(--font-mono); flex-shrink:0; }
+  .risk-bar{ flex:1; height:8px; background:#fff; border:1px solid var(--concrete-line); position:relative; }
+  .risk-bar span{ position:absolute; inset:0; background:var(--amber); }
+  .risk-bar span.high{ background:var(--red); }
+  .risk-bar span.low{ background:var(--green); }
+  .risk-pct{ font-family:var(--font-mono); font-size:.75rem; width:3.4ch; text-align:right; }
+
+  /* ===================== FASE 04: BI ===================== */
+  .bi-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:1.4rem; }
+  @media (max-width:900px){ .bi-grid{grid-template-columns:1fr;} }
+  .bar-chart{ display:flex; align-items:flex-end; gap:1.1rem; height:180px; padding-top:1rem; }
+  .bar-chart .bar{ flex:1; background:var(--navy); position:relative; }
+  .bar-chart .bar.amber{ background:var(--amber); }
+  .bar-chart .bar .val{
+    position:absolute; top:-1.4rem; left:0; right:0; text-align:center;
+    font-family:var(--font-mono); font-size:.72rem; color:var(--navy);
+  }
+  .bar-chart-labels{ display:flex; gap:1.1rem; margin-top:.5rem; }
+  .bar-chart-labels div{ flex:1; text-align:center; font-family:var(--font-mono); font-size:.68rem; color:var(--ink-soft); }
+
+  .donut{
+    width:150px; height:150px; border-radius:50%; margin:0 auto 1rem;
+    background:conic-gradient(var(--green) 0 78%, var(--red) 78% 100%);
+    position:relative;
+  }
+  .donut::after{
+    content:""; position:absolute; inset:18px; border-radius:50%; background:var(--concrete);
+  }
+  .donut-label{
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    font-family:var(--font-display); font-weight:800; font-size:1.4rem; color:var(--navy);
+  }
+  .legend{ display:flex; justify-content:center; gap:1.2rem; font-size:.78rem; font-family:var(--font-mono); }
+  .legend span{ display:inline-flex; align-items:center; gap:.35rem; }
+  .legend i{ width:9px; height:9px; display:inline-block; }
+  .legend .i-ok{ background:var(--green); }
+  .legend .i-bad{ background:var(--red); }
+
+  .integrations{ display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.4rem; }
+  .integrations span{
+    font-family:var(--font-mono); font-size:.75rem;
+    border:1px solid var(--concrete-line); padding:.5rem .8rem;
+    background:#fff; color:var(--ink-soft);
+  }
+
+  /* ===================== Módulo de Créditos — ejemplos ampliados ===================== */
+  .credit-file{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:1.6rem;
+  }
+  @media (max-width:820px){ .credit-file{grid-template-columns:1fr;} }
+  .credit-file .cf-id{
+    font-family:var(--font-mono); font-size:.7rem; letter-spacing:.05em;
+    text-transform:uppercase; color:var(--ink-soft); margin-bottom:.3rem;
+  }
+  .credit-file h3{
+    font-family:var(--font-body); font-weight:700; font-size:1.25rem;
+    color:var(--navy); margin:0 0 .2rem;
+  }
+  .credit-file .cf-sub{ color:var(--ink-soft); font-size:.85rem; margin-bottom:1.1rem; }
+  .cf-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:.5rem 0; border-bottom:1px solid var(--concrete-line);
+    font-size:.86rem;
+  }
+  .cf-row .k{ color:var(--ink-soft); }
+  .cf-row .v{ font-family:var(--font-mono); font-weight:600; color:var(--navy); }
+  .progress-track{
+    height:10px; background:#fff; border:1px solid var(--concrete-line); margin:1.1rem 0 .4rem;
+    position:relative; overflow:hidden;
+  }
+  .progress-track span{ position:absolute; inset:0; background:var(--amber); }
+  .progress-caption{
+    display:flex; justify-content:space-between;
+    font-family:var(--font-mono); font-size:.7rem; color:var(--ink-soft);
+  }
+
+  /* desglose de cuota */
+  .breakdown-bar{
+    display:flex; height:34px; width:100%; border:1px solid var(--concrete-line);
+    overflow:hidden; margin-bottom:1rem;
+  }
+  .breakdown-bar div{ display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-mono); font-size:.65rem; color:#fff; }
+  .bd-capital{ background:var(--navy); }
+  .bd-interes{ background:var(--amber); color:var(--navy) !important; }
+  .bd-seguro-vida{ background:var(--blueline); }
+  .bd-seguro-danos{ background:var(--ink-soft); }
+  .bd-legend{ display:flex; flex-wrap:wrap; gap:.9rem; font-size:.78rem; font-family:var(--font-mono); }
+  .bd-legend span{ display:inline-flex; align-items:center; gap:.4rem; }
+  .bd-legend i{ width:9px; height:9px; display:inline-block; }
+
+  /* comparativo de sistemas */
+  table.compare-sys{ width:100%; border-collapse:collapse; font-size:.85rem; }
+  table.compare-sys th{
+    font-family:var(--font-mono); font-size:.68rem; letter-spacing:.05em;
+    text-transform:uppercase; text-align:left; padding:.65rem .8rem;
+    background:var(--navy); color:#fff;
+  }
+  table.compare-sys th:not(:first-child), table.compare-sys td:not(:first-child){ text-align:right; }
+  table.compare-sys td{ padding:.65rem .8rem; border-bottom:1px solid var(--concrete-line); font-family:var(--font-mono); }
+  table.compare-sys tr.highlight td{ background:var(--concrete); font-weight:600; }
+  .sys-tag{ font-family:var(--font-body); font-weight:600; }
+  .sys-note{ font-family:var(--font-body); font-weight:400; color:var(--ink-soft); font-size:.72rem; display:block; }
+
+  /* antes / despues reestructuracion */
+  .before-after{ display:grid; grid-template-columns:1fr auto 1fr; gap:1rem; align-items:center; }
+  @media (max-width:700px){ .before-after{grid-template-columns:1fr;} }
+  .ba-col{ border:1px solid var(--concrete-line); padding:1rem 1.1rem; background:#fff; }
+  .ba-col.after{ border-top:3px solid var(--green); }
+  .ba-col.before{ border-top:3px solid var(--red); }
+  .ba-col .ba-tag{ font-family:var(--font-mono); font-size:.68rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:.6rem; }
+  .ba-arrow{ font-family:var(--font-display); font-size:2rem; color:var(--amber); text-align:center; }
+
+  /* abono extraordinario */
+  .extra-payment{ display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; }
+  @media (max-width:700px){ .extra-payment{grid-template-columns:1fr;} }
+  .ep-card{ border:1px solid var(--concrete-line); padding:1.1rem; }
+  .ep-card.cut{ background:var(--concrete); }
+  .ep-card h5{ font-family:var(--font-mono); font-size:.7rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); margin:0 0 .8rem; }
+
+  /* fichas informativas en columnas (capacidad de pago, tasa mixta, etc.) */
+  .info-cols{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+    gap:1.2rem;
+  }
+  .info-col{ border:1px solid var(--concrete-line); padding:1.1rem; background:#fff; }
+  .info-col.tint{ background:var(--concrete); }
+  .info-col h5{
+    font-family:var(--font-mono); font-size:.7rem; letter-spacing:.05em;
+    text-transform:uppercase; color:var(--ink-soft); margin:0 0 .8rem;
+  }
+
+  /* linea de tiempo de pagos (chips por mes) */
+  .timeline{ display:flex; flex-wrap:wrap; gap:.5rem; }
+  .chip{
+    width:68px; text-align:center; padding:.55rem .3rem;
+    font-family:var(--font-mono); font-size:.68rem; color:#fff;
+  }
+  .chip .m{ display:block; font-size:.6rem; opacity:.85; margin-bottom:.25rem; letter-spacing:.04em; text-transform:uppercase; }
+  .chip.ok{ background:var(--green); }
+  .chip.warn{ background:var(--amber); color:var(--navy); }
+  .chip.crit{ background:var(--red); }
+
+  /* ===================== Dashboard Ejecutivo (CEO) ===================== */
+  .kpi-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(210px,1fr));
+    gap:1rem;
+    margin-bottom:1.8rem;
+  }
+  .kpi-tile{
+    background:#fff;
+    border:1px solid var(--concrete-line);
+    border-left:3px solid var(--navy);
+    padding:1rem 1.1rem;
+    transition:opacity .15s ease;
+  }
+  .kpi-tile.hidden{ display:none; }
+  .kpi-tile .k-label{
+    font-family:var(--font-mono); font-size:.66rem; letter-spacing:.05em;
+    text-transform:uppercase; color:var(--ink-soft); margin-bottom:.5rem;
+  }
+  .kpi-tile .k-value{
+    font-family:var(--font-display); font-weight:800; font-size:1.7rem; color:var(--navy);
+    line-height:1;
+  }
+  .kpi-tile .k-trend{
+    font-family:var(--font-mono); font-size:.72rem; margin-top:.45rem;
+  }
+  .kpi-tile .k-trend.up{ color:var(--green); }
+  .kpi-tile .k-trend.down{ color:var(--red); }
+  .kpi-tile .k-trend.flat{ color:var(--ink-soft); }
+  .kpi-tile.warn-tile{ border-left-color:var(--amber); }
+  .kpi-tile.crit-tile{ border-left-color:var(--red); }
+
+  .kpi-config{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(190px,1fr));
+    gap:.5rem .9rem;
+  }
+  .kpi-config label{
+    display:flex; align-items:center; gap:.5rem;
+    font-family:var(--font-mono); font-size:.8rem;
+    color:var(--ink); cursor:pointer;
+  }
+  .kpi-config input{ accent-color:var(--amber); width:15px; height:15px; }
+
+  .avance-table td.gap-neg{ color:var(--red); }
+  .avance-table td.gap-pos{ color:var(--green); }
+
+  /* ===================== Módulo 9 — Sistema de Créditos Directos ===================== */
+  .stage-group{ margin-bottom:1.8rem; }
+  .stage-group h4{
+    font-family:var(--font-mono); font-size:.72rem; letter-spacing:.06em;
+    text-transform:uppercase; color:var(--amber); margin:0 0 .9rem;
+    padding-bottom:.5rem; border-bottom:2px solid var(--amber);
+  }
+  .stage-list{ display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:.7rem; }
+  .stage-item{
+    display:flex; align-items:flex-start; gap:.7rem;
+    border:1px solid var(--concrete-line); background:#fff; padding:.7rem .8rem;
+  }
+  .stage-item .s-num{
+    font-family:var(--font-display); font-weight:800; font-size:1.1rem;
+    color:transparent; -webkit-text-stroke:1px var(--navy); flex-shrink:0; min-width:1.6rem;
+  }
+  .stage-item .s-name{ font-size:.86rem; color:var(--ink); font-weight:500; padding-top:.15rem; }
+
+  .doc-check{ display:flex; flex-direction:column; gap:.55rem; }
+  .doc-check .d-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:.6rem .8rem; border:1px solid var(--concrete-line); font-size:.85rem;
+  }
+  .doc-check .d-row .d-status{
+    font-family:var(--font-mono); font-size:.68rem; letter-spacing:.03em;
+    padding:.2rem .55rem; border-radius:2px; color:#fff; white-space:nowrap;
+  }
+  .doc-check .d-status.done{ background:var(--green); }
+  .doc-check .d-status.pending{ background:var(--amber); color:var(--navy); }
+
+  .alert-list{ display:flex; flex-direction:column; gap:.6rem; }
+  .alert-item{
+    display:flex; align-items:center; gap:.7rem;
+    border-left:3px solid var(--red); background:var(--concrete); padding:.65rem .9rem;
+    font-size:.85rem;
+  }
+  .alert-item.mid{ border-left-color:var(--amber); }
+  .alert-item.info{ border-left-color:var(--blueline); }
+  .alert-item .a-tag{
+    font-family:var(--font-mono); font-size:.65rem; letter-spacing:.04em;
+    text-transform:uppercase; color:var(--ink-soft); white-space:nowrap;
+  }
+
+  /* ===================== Módulo 8 — Finanzas ===================== */
+  .fin-summary{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(180px,1fr));
+    gap:1px;
+    background:var(--concrete-line);
+    border:1px solid var(--concrete-line);
+  }
+  .fin-summary div{ background:#fff; padding:1rem 1.1rem; }
+  .fin-summary .label{
+    font-family:var(--font-mono); font-size:.66rem; letter-spacing:.05em;
+    text-transform:uppercase; color:var(--ink-soft); margin-bottom:.4rem;
+  }
+  .fin-summary .value{ font-family:var(--font-display); font-weight:800; font-size:1.4rem; color:var(--navy); }
+  .fin-summary .value.pos{ color:var(--green); }
+
+  .recon-row{
+    display:flex; justify-content:space-between; padding:.55rem 0;
+    border-bottom:1px solid var(--concrete-line); font-family:var(--font-mono); font-size:.85rem;
+  }
+  .recon-row.total{ border-top:2px solid var(--navy); border-bottom:none; font-weight:700; padding-top:.7rem; }
+  .recon-row .neg{ color:var(--red); }
+  .recon-row .pos{ color:var(--green); }
+
+  /* ===================== Módulo 7 — Control de Obra ===================== */
+  .bitacora-card{ border:1px solid var(--concrete-line); background:#fff; }
+  .bitacora-card .b-head{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:.9rem 1.1rem; background:var(--concrete);
+    border-bottom:1px solid var(--concrete-line);
+  }
+  .bitacora-card .b-head .b-id{ font-family:var(--font-mono); font-size:.72rem; color:var(--ink-soft); }
+  .bitacora-card .b-body{ padding:1.1rem; }
+  .bitacora-card .b-signatures{
+    display:flex; gap:1.5rem; flex-wrap:wrap; margin-top:1rem; padding-top:1rem;
+    border-top:1px dashed var(--concrete-line);
+  }
+  .bitacora-card .b-sign{ font-size:.8rem; color:var(--ink-soft); }
+  .bitacora-card .b-sign strong{ display:block; color:var(--navy); font-family:'Big Shoulders Display', cursive; font-size:1.15rem; }
+
+  .photo-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:1rem; }
+  .photo-card{ border:1px solid var(--concrete-line); background:#fff; overflow:hidden; }
+  .photo-placeholder{
+    height:120px;
+    background:
+      repeating-linear-gradient(135deg, var(--blueline-soft) 0px, var(--blueline-soft) 2px, transparent 2px, transparent 14px),
+      linear-gradient(160deg, var(--navy-2), var(--navy));
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-mono); font-size:.68rem; color:#AEC6DA; letter-spacing:.04em;
+  }
+  .photo-card .p-caption{
+    padding:.65rem .8rem; font-size:.8rem; display:flex; justify-content:space-between; align-items:center;
+  }
+  .photo-card .p-caption .p-pct{ font-family:var(--font-mono); font-weight:700; color:var(--amber); }
+
+  .gps-row{ display:flex; align-items:center; gap:.9rem; font-size:.83rem; padding:.6rem 0; border-bottom:1px solid var(--concrete-line); }
+  .gps-row .g-name{ flex:1; }
+  .gps-row .g-coords{ font-family:var(--font-mono); font-size:.72rem; color:var(--ink-soft); }
+
+  /* ===================== Módulo 10 — Cobranza ===================== */
+  .channel-log{ display:flex; flex-direction:column; gap:.7rem; }
+  .channel-row{
+    display:flex; gap:.9rem; align-items:flex-start;
+    border:1px solid var(--concrete-line); background:#fff; padding:.75rem .9rem;
+  }
+  .channel-row .ch-tag{
+    font-family:var(--font-mono); font-size:.66rem; letter-spacing:.04em; text-transform:uppercase;
+    padding:.25rem .55rem; background:var(--navy); color:#fff; white-space:nowrap; flex-shrink:0;
+  }
+  .channel-row .ch-body{ flex:1; font-size:.85rem; }
+  .channel-row .ch-body .ch-status{ font-family:var(--font-mono); font-size:.7rem; color:var(--ink-soft); margin-top:.3rem; display:block; }
+
+  .call-card{ border:1px solid var(--concrete-line); background:var(--concrete); padding:1.1rem; }
+  .call-card .c-meta{ font-family:var(--font-mono); font-size:.72rem; color:var(--ink-soft); margin-bottom:.7rem; }
+  .call-card .c-summary{ font-size:.86rem; line-height:1.6; color:var(--ink); background:#fff; border-left:2px solid var(--amber); padding:.7rem .9rem; margin-bottom:.8rem; }
+
+  .receipt-card{ border:1px solid var(--concrete-line); background:#fff; padding:1.1rem; font-family:var(--font-mono); font-size:.82rem; }
+  .receipt-card .r-title{ font-family:var(--font-body); font-weight:700; color:var(--navy); font-size:1rem; margin-bottom:.7rem; }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--navy); color:#9FB6C8;
+    padding:3rem 6vw 2rem;
+    font-family:var(--font-mono);
+    font-size:.78rem;
+  }
+  footer .foot-row{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;
+    max-width:1280px; margin:0 auto;
+    border-top:1px solid rgba(255,255,255,.12);
+    padding-top:1.6rem;
+  }
+  footer strong{ color:#fff; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- ===================== CARTUCHO DE PLANO / HEADER ===================== -->
+  <header class="titleblock">
+    <div class="mark" data-goto="home" tabindex="0" role="link" style="cursor:pointer;"><span class="infinity">∞</span> NEXUS INFINITY</div>
+    <nav>
+      <a data-goto="home" tabindex="0" role="link">Inicio</a>
+      <a data-goto="dashboard-ceo" tabindex="0" role="link">Dashboard CEO</a>
+      <a data-goto="modulo-control-obra" tabindex="0" role="link">07 · Control de Obra</a>
+      <a data-goto="modulo-finanzas" tabindex="0" role="link">08 · Finanzas</a>
+      <a data-goto="modulo-creditos-directos" tabindex="0" role="link">09 · Créditos Directos</a>
+      <a data-goto="modulo-cobranza" tabindex="0" role="link">10 · Cobranza</a>
+      <a data-goto="modulo-maquinaria" tabindex="0" role="link">12 · Maquinaria</a>
+      <a data-goto="fase-01" tabindex="0" role="link">01 · Cimientos</a>
+      <a data-goto="fase-02" tabindex="0" role="link">02 · Estructura</a>
+      <a data-goto="fase-03" tabindex="0" role="link">03 · Instalaciones</a>
+      <a data-goto="fase-04" tabindex="0" role="link">04 · Entrega</a>
+    </nav>
+    <div class="fields">
+      <div>PROYECTO: <span>ERP·CRM·IA</span></div>
+      <div>ESCALA: <span>1:1</span></div>
+      <div>REV: <span>04</span></div>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero screen active" id="home">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">Plataforma para constructoras con crédito directo</div>
+        <h1>Construye la<br>obra. <em>Financia</em><br>al cliente.</h1>
+        <p class="lead">Un solo sistema donde el avance de obra, la venta de la unidad, la tabla de amortización y el riesgo de mora conviven en los mismos datos — con inteligencia artificial aplicada en cada etapa, no como una capa aparte.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" data-goto="fase-01" tabindex="0" role="link">Ver fase 01 — Cimientos</a>
+          <a class="btn btn-ghost" data-goto="simulador" tabindex="0" role="link">Probar simulador de crédito</a>
+        </div>
+      </div>
+
+      <figure class="blueprint-fig">
+        <svg viewBox="0 0 420 320" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <!-- casa en plano -->
+          <polygon points="60,190 60,120 130,70 200,120 200,190" fill="none" stroke="#6C9BC2" stroke-width="1.4"/>
+          <line x1="130" y1="70" x2="130" y2="20" stroke="#6C9BC2" stroke-width="1" stroke-dasharray="3 3"/>
+          <rect x="95" y="150" width="26" height="40" fill="none" stroke="#6C9BC2" stroke-width="1"/>
+          <rect x="150" y="150" width="26" height="26" fill="none" stroke="#6C9BC2" stroke-width="1"/>
+          <!-- lineas de cota -->
+          <line x1="60" y1="205" x2="200" y2="205" stroke="#E3A857" stroke-width="1"/>
+          <line x1="60" y1="200" x2="60" y2="210" stroke="#E3A857" stroke-width="1"/>
+          <line x1="200" y1="200" x2="200" y2="210" stroke="#E3A857" stroke-width="1"/>
+          <text x="130" y="222" fill="#E3A857" font-size="10" text-anchor="middle" font-family="IBM Plex Mono, monospace">8.40 m</text>
+
+          <!-- curva de saldo / interes compuesto -->
+          <polyline points="230,260 250,255 270,244 290,225 310,196 330,158 350,110 370,60" fill="none" stroke="#C6862E" stroke-width="2"/>
+          <line x1="230" y1="260" x2="380" y2="260" stroke="#6C9BC2" stroke-width="1"/>
+          <line x1="230" y1="260" x2="230" y2="40" stroke="#6C9BC2" stroke-width="1"/>
+          <text x="305" y="278" fill="#6C9BC2" font-size="9" text-anchor="middle" font-family="IBM Plex Mono, monospace">MESES</text>
+          <text x="222" y="150" fill="#6C9BC2" font-size="9" text-anchor="middle" font-family="IBM Plex Mono, monospace" transform="rotate(-90 222 150)">SALDO</text>
+        </svg>
+        <figcaption><span>FIG. 01 — UNIDAD + CURVA DE SALDO</span><span>NEXUS·ERP</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== NAV DE FASES ===================== -->
+  <nav class="phase-nav">
+    <a data-goto="dashboard-ceo" tabindex="0" role="link">★ Dashboard CEO</a>
+    <a data-goto="modulo-control-obra" tabindex="0" role="link">07 · Control de Obra</a>
+    <a data-goto="modulo-finanzas" tabindex="0" role="link">08 · Finanzas</a>
+    <a data-goto="modulo-creditos-directos" tabindex="0" role="link">09 · Créditos Directos</a>
+    <a data-goto="modulo-cobranza" tabindex="0" role="link">10 · Cobranza</a>
+    <a data-goto="modulo-maquinaria" tabindex="0" role="link">12 · Maquinaria</a>
+    <a data-goto="fase-01" tabindex="0" role="link"><b>01</b>Cimientos</a>
+    <a data-goto="creditos-detalle" tabindex="0" role="link">Crédito y Originación</a>
+    <a data-goto="fase-02" tabindex="0" role="link"><b>02</b>Estructura</a>
+    <a data-goto="fase-03" tabindex="0" role="link"><b>03</b>Instalaciones</a>
+    <a data-goto="fase-04" tabindex="0" role="link"><b>04</b>Entrega</a>
+  </nav>
+
+  <main>
+
+  <!-- ======================================================= -->
+  <!-- DASHBOARD EJECUTIVO (CEO)                                -->
+  <!-- ======================================================= -->
+  <section class="fase screen" id="dashboard-ceo">
+    <div class="fase-header">
+      <div class="fase-num">★</div>
+      <div class="fase-titles">
+        <span class="fase-tag">Panel transversal · Vista consolidada de toda la operación</span>
+        <h2>Dashboard Ejecutivo (CEO)</h2>
+        <p>El cerebro del ERP: un solo panel en tiempo real con flujo de caja, avance de obra, cartera, rentabilidad y productividad. Cada KPI es independiente y se puede activar o desactivar según lo que cada gerencia necesite ver.</p>
+      </div>
+    </div>
+
+    <div class="example-block">
+      <div class="ex-head">
+        <span class="ex-title">Configurar panel</span>
+        <span class="ex-label">KPIs totalmente configurables</span>
+      </div>
+      <div class="ex-body">
+        <div class="kpi-config" id="kpiConfig"></div>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="kpiGrid" style="margin-top:1.6rem;">
+      <div class="kpi-tile" data-kpi="flujo-caja">
+        <div class="k-label">Flujo de caja (mes)</div>
+        <div class="k-value">$184,200</div>
+        <div class="k-trend up">▲ +6.1% vs mes anterior</div>
+      </div>
+      <div class="kpi-tile" data-kpi="utilidad-proyecto">
+        <div class="k-label">Utilidad por proyecto</div>
+        <div class="k-value">22.4%</div>
+        <div class="k-trend up">▲ +1.3 pp</div>
+      </div>
+      <div class="kpi-tile warn-tile" data-kpi="avance-fis-fin">
+        <div class="k-label">Avance físico vs. financiero</div>
+        <div class="k-value">68% / 61%</div>
+        <div class="k-trend down">▼ brecha de −7 pp</div>
+      </div>
+      <div class="kpi-tile" data-kpi="ventas-mes">
+        <div class="k-label">Ventas del mes</div>
+        <div class="k-value">$612,400</div>
+        <div class="k-trend up">▲ 14 unidades</div>
+      </div>
+      <div class="kpi-tile" data-kpi="creditos-aprobados">
+        <div class="k-label">Créditos aprobados</div>
+        <div class="k-value">11</div>
+        <div class="k-trend up">▲ +2 vs mes anterior</div>
+      </div>
+      <div class="kpi-tile crit-tile" data-kpi="creditos-vencidos">
+        <div class="k-label">Créditos vencidos (+60 días)</div>
+        <div class="k-value">4</div>
+        <div class="k-trend down">▼ requiere atención</div>
+      </div>
+      <div class="kpi-tile" data-kpi="clientes-nuevos">
+        <div class="k-label">Clientes nuevos</div>
+        <div class="k-value">27</div>
+        <div class="k-trend up">▲ +9 vs mes anterior</div>
+      </div>
+      <div class="kpi-tile warn-tile" data-kpi="cartera-mora">
+        <div class="k-label">Cartera en mora</div>
+        <div class="k-value">8.3%</div>
+        <div class="k-trend down">$412,800 de $4.97M</div>
+      </div>
+      <div class="kpi-tile" data-kpi="rentabilidad">
+        <div class="k-label">Rentabilidad (margen neto)</div>
+        <div class="k-value">18.6%</div>
+        <div class="k-trend flat">= estable</div>
+      </div>
+      <div class="kpi-tile" data-kpi="roi">
+        <div class="k-label">ROI</div>
+        <div class="k-value">24.1%</div>
+        <div class="k-trend up">▲ +0.8 pp</div>
+      </div>
+      <div class="kpi-tile" data-kpi="van">
+        <div class="k-label">VAN (proyecto Altavista, 12%)</div>
+        <div class="k-value">$1.28M</div>
+        <div class="k-trend up">▲ positivo</div>
+      </div>
+      <div class="kpi-tile" data-kpi="tir">
+        <div class="k-label">TIR</div>
+        <div class="k-value">19.7%</div>
+        <div class="k-trend up">▲ sobre costo de capital</div>
+      </div>
+      <div class="kpi-tile" data-kpi="liquidez">
+        <div class="k-label">Liquidez (razón corriente)</div>
+        <div class="k-value">1.8x</div>
+        <div class="k-trend flat">= saludable</div>
+      </div>
+      <div class="kpi-tile" data-kpi="endeudamiento">
+        <div class="k-label">Endeudamiento (pasivo/activo)</div>
+        <div class="k-value">46%</div>
+        <div class="k-trend flat">= dentro de política</div>
+      </div>
+      <div class="kpi-tile" data-kpi="costos-proyecto">
+        <div class="k-label">Costo por m² (promedio)</div>
+        <div class="k-value">$342</div>
+        <div class="k-trend down">▼ −$8 vs presupuesto</div>
+      </div>
+      <div class="kpi-tile" data-kpi="material-consumido">
+        <div class="k-label">Material consumido (mes)</div>
+        <div class="k-value">71%</div>
+        <div class="k-trend flat">del presupuestado</div>
+      </div>
+      <div class="kpi-tile" data-kpi="productividad">
+        <div class="k-label">Productividad</div>
+        <div class="k-value">186 m²</div>
+        <div class="k-trend up">▲ por cuadrilla / mes</div>
+      </div>
+    </div>
+
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Avance físico vs. financiero por proyecto</span>
+        <span class="ex-label">Corte al mes actual</span>
+      </div>
+      <div class="ex-body">
+        <table class="compare-sys avance-table">
+          <thead><tr><th>Proyecto</th><th>Avance físico</th><th>Avance financiero</th><th>Brecha</th></tr></thead>
+          <tbody>
+            <tr><td><span class="sys-tag">Altavista</span></td><td>74%</td><td>70%</td><td class="gap-neg">−4 pp</td></tr>
+            <tr class="highlight"><td><span class="sys-tag">Mirador</span></td><td>61%</td><td>48%</td><td class="gap-neg">−13 pp</td></tr>
+            <tr><td><span class="sys-tag">Los Robles</span></td><td>82%</td><td>80%</td><td class="gap-pos">−2 pp</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-top:1rem;">Cuando el avance financiero va más atrás que el físico (como en Mirador), significa que ya se ejecutó más obra de la que se ha cobrado — una señal temprana de presión sobre el flujo de caja del proyecto.</p>
+      </div>
+    </div>
+
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Flujo de caja — últimos 6 meses</span>
+        <span class="ex-label">Contable y Financiero</span>
+      </div>
+      <div class="ex-body">
+        <div class="bar-chart">
+          <div class="bar" style="height:52%;"><span class="val">$96K</span></div>
+          <div class="bar" style="height:61%;"><span class="val">$118K</span></div>
+          <div class="bar amber" style="height:40%;"><span class="val">$71K</span></div>
+          <div class="bar" style="height:75%;"><span class="val">$146K</span></div>
+          <div class="bar" style="height:68%;"><span class="val">$131K</span></div>
+          <div class="bar amber" style="height:96%;"><span class="val">$184K</span></div>
+        </div>
+        <div class="bar-chart-labels">
+          <div>Feb</div><div>Mar</div><div>Abr</div><div>May</div><div>Jun</div><div>Jul</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================= -->
+  <!-- MÓDULO 7 — CONTROL DE OBRA                               -->
+  <!-- ======================================================= -->
+  <section class="fase screen" id="modulo-control-obra">
+    <div class="fase-header">
+      <div class="fase-num">07</div>
+      <div class="fase-titles">
+        <span class="fase-tag">Módulo transversal · Lo que pasa físicamente en el sitio</span>
+        <h2>Control de Obra</h2>
+        <p>Lo que el residente de obra ve todos los días — clima, personal, equipos, avance e incidentes — capturado en campo desde el celular y firmado digitalmente, para que la oficina central no dependa de un reporte en papel que llega tres días tarde.</p>
+      </div>
+    </div>
+
+    <div class="stage-group">
+      <h4>Bitácora diaria</h4>
+      <div class="modules-grid">
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Bitácora</h3><p>Registro diario de actividades, clima, personal e incidentes por proyecto, con historial completo y sin páginas perdidas.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Lluvias</h3><p>Milímetros de lluvia y horas de obra perdidas por día, con respaldo automático para reclamos de plazo ante el cliente.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Incidentes</h3><p>Accidentes, casi-accidentes y hallazgos de seguridad, clasificados por severidad y con seguimiento hasta el cierre.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Firmas</h3><p>Firma digital del residente, supervisor y, si aplica, del inspector — la bitácora queda cerrada y no editable tras firmarse.</p></div>
+      </div>
+    </div>
+
+    <div class="stage-group">
+      <h4>Recursos en obra</h4>
+      <div class="modules-grid">
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Personal</h3><p>Cuadrillas asignadas por proyecto y etapa, propias o subcontratadas, con su especialidad y jornada.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Equipos</h3><p>Maquinaria y herramienta mayor asignada a cada proyecto, con estado operativo y mantenimiento programado.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Asistencia</h3><p>Entrada y salida validada por geolocalización, no por firma en papel que cualquiera puede llenar por otro.</p>
+          <div class="ai-tag"><b>IA</b> Marca automáticamente registros fuera del radio permitido del sitio.</div>
+        </div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Horas Hombre</h3><p>Horas trabajadas por persona y cuadrilla, base real para calcular productividad y costo de mano de obra.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Horas Máquina</h3><p>Horas operadas por equipo, para costeo real y para programar mantenimiento preventivo por uso, no solo por calendario.</p></div>
+      </div>
+    </div>
+
+    <div class="stage-group">
+      <h4>Evidencia y trazabilidad</h4>
+      <div class="modules-grid">
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Avance</h3><p>Porcentaje de avance por etapa y unidad, el mismo dato que alimenta el avance físico del Dashboard Ejecutivo.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Fotografías</h3><p>Evidencia visual fechada y geolocalizada de cada etapa constructiva, respaldo ante el cliente y ante el banco.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Videos</h3><p>Recorridos en video para avances difíciles de documentar solo con fotos, como instalaciones ocultas antes de cerrar muros.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Ubicación GPS</h3><p>Coordenadas exactas de cada registro — asistencia, fotografía o firma — para que todo quede trazado al sitio real.</p></div>
+      </div>
+    </div>
+
+    <!-- Bitácora firmada -->
+    <div class="example-block" style="margin-top:.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Bitácora del día</span>
+        <span class="ex-label">Bitácora</span>
+      </div>
+      <div class="ex-body">
+        <div class="bitacora-card">
+          <div class="b-head">
+            <span><strong style="color:var(--navy);">21/07/2026</strong> · Condominio Altavista — Torre B</span>
+            <span class="b-id">BIT-2026-0187</span>
+          </div>
+          <div class="b-body">
+            <div class="cf-row"><span class="k">Clima</span><span class="v">Parcialmente nublado, sin lluvia</span></div>
+            <div class="cf-row"><span class="k">Personal en sitio</span><span class="v">24 trabajadores + 3 supervisores</span></div>
+            <div class="cf-row"><span class="k">Actividades</span><span class="v">Fundición losa nivel 3 · tubería eléctrica 3A–3D</span></div>
+            <div class="cf-row"><span class="k">Incidentes</span><span class="v"><span class="badge ok">Ninguno</span></span></div>
+            <div class="b-signatures">
+              <div class="b-sign">Residente de obra<strong>R. Salazar</strong>21/07/2026 · 17:42</div>
+              <div class="b-sign">Supervisor<strong>J. Peña</strong>21/07/2026 · 17:45</div>
+              <div class="b-sign">Estado<strong style="color:var(--green);">Cerrada</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lluvias -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Registro de lluvias — últimos 7 días</span>
+        <span class="ex-label">Condominio Altavista</span>
+      </div>
+      <div class="ex-body">
+        <table class="compare-sys">
+          <thead><tr><th>Día</th><th>Lluvia registrada</th><th>Horas perdidas</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td><span class="sys-tag">Lunes</span></td><td>0 mm</td><td>0.0h</td><td><span class="badge ok">Normal</span></td></tr>
+            <tr><td><span class="sys-tag">Martes</span></td><td>12 mm</td><td>1.5h</td><td><span class="badge warn">Parcial</span></td></tr>
+            <tr class="highlight"><td><span class="sys-tag">Miércoles</span></td><td>38 mm</td><td>5.0h</td><td><span class="badge crit">Detenida</span></td></tr>
+            <tr><td><span class="sys-tag">Jueves</span></td><td>4 mm</td><td>0.0h</td><td><span class="badge ok">Normal</span></td></tr>
+            <tr><td><span class="sys-tag">Viernes</span></td><td>0 mm</td><td>0.0h</td><td><span class="badge ok">Normal</span></td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-top:1rem;">6.5 horas perdidas por lluvia esta semana — el sistema las acumula automáticamente como respaldo documental para cualquier solicitud de ampliación de plazo ante el cliente.</p>
+      </div>
+    </div>
+
+    <!-- Personal y asistencia -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Personal y asistencia por cuadrilla</span>
+        <span class="ex-label">Hoy · Condominio Altavista</span>
+      </div>
+      <div class="ex-body">
+        <table class="compare-sys">
+          <thead><tr><th>Cuadrilla</th><th>Programados</th><th>Presentes</th><th>Ausentes</th><th>% Asistencia</th></tr></thead>
+          <tbody>
+            <tr><td><span class="sys-tag">Albañilería</span></td><td>14</td><td>13</td><td>1</td><td>93%</td></tr>
+            <tr class="highlight"><td><span class="sys-tag">Electricidad</span></td><td>6</td><td>6</td><td>0</td><td>100%</td></tr>
+            <tr><td><span class="sys-tag">Plomería</span></td><td>5</td><td>4</td><td>1</td><td>80%</td></tr>
+            <tr><td><span class="sys-tag">Acabados</span></td><td>9</td><td>9</td><td>0</td><td>100%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Checador GPS -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Entrada por geolocalización</span>
+        <span class="ex-label">Ubicación GPS · Asistencia</span>
+      </div>
+      <div class="ex-body">
+        <div class="gps-row"><span class="g-name">C. Fernández</span><span class="g-coords">18.4861, −69.9312</span><span>06:58</span><span class="badge ok">Válido</span></div>
+        <div class="gps-row"><span class="g-name">M. Rosario</span><span class="g-coords">18.4863, −69.9309</span><span>07:04</span><span class="badge ok">Válido</span></div>
+        <div class="gps-row" style="border-bottom:none;"><span class="g-name">L. Ureña</span><span class="g-coords">18.5102, −69.9450</span><span>07:12</span><span class="badge crit">Fuera de rango</span></div>
+        <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-top:1rem;">El tercer registro está a 2.8 km del sitio — el sistema lo marca automáticamente para que RRHH lo revise antes de aprobar la asistencia del día.</p>
+      </div>
+    </div>
+
+    <!-- Equipos -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Equipos — horas máquina de hoy</span>
+        <span class="ex-label">Condominio Altavista</span>
+      </div>
+      <div class="ex-body">
+        <table class="compare-sys">
+          <thead><tr><th>Equipo</th><th>Horas hoy</th><th>Horas acumuladas mes</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td><span class="sys-tag">Mezcladora #2</span></td><td>6.5h</td><td>118h</td><td><span class="badge ok">Operativo</span></td></tr>
+            <tr class="highlight"><td><span class="sys-tag">Grúa torre</span></td><td>8.0h</td><td>152h</td><td><span class="badge ok">Operativo</span></td></tr>
+            <tr><td><span class="sys-tag">Camión de volteo</span></td><td>4.0h</td><td>64h</td><td><span class="badge warn">Mantenimiento en 12h</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Incidentes -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Incidentes reportados</span>
+        <span class="ex-label">Últimos 7 días</span>
+      </div>
+      <div class="ex-body">
+        <div class="alert-list">
+          <div class="alert-item mid"><span class="a-tag">18/07 · Media</span> Falla eléctrica temporal en tablero — evacuación preventiva, sin heridos.</div>
+          <div class="alert-item info"><span class="a-tag">15/07 · Leve</span> Caída de bloque desde andamio, sin heridos ni daños materiales.</div>
+          <div class="alert-item" style="border-left-color:var(--green);"><span class="a-tag">Hoy</span> Sin incidentes reportados.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Avance fotográfico -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Avance fotográfico por etapa</span>
+        <span class="ex-label">Fotografías · Avance</span>
+      </div>
+      <div class="ex-body">
+        <div class="photo-grid">
+          <div class="photo-card">
+            <div class="photo-placeholder">FOTO · 21/07/2026</div>
+            <div class="p-caption"><span>Losa nivel 3</span><span class="p-pct">82%</span></div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-placeholder">FOTO · 21/07/2026</div>
+            <div class="p-caption"><span>Fachada oeste</span><span class="p-pct">74%</span></div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-placeholder">FOTO · 21/07/2026</div>
+            <div class="p-caption"><span>Instalación eléctrica 3B</span><span class="p-pct">60%</span></div>
+          </div>
+        </div>
+        <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-top:1rem;">Cada fotografía queda fechada, geolocalizada y ligada a una etapa específica — el mismo dato de avance que ve la gerencia en el Dashboard Ejecutivo, sin que nadie lo transcriba manualmente.</p>
+      </div>
+    </div>
+
+    <!-- Horas hombre / máquina -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Resumen de productividad</span>
+        <span class="ex-label">Horas Hombre · Horas Máquina</span>
+      </div>
+      <div class="ex-body">
+        <div class="fin-summary">
+          <div><div class="label">Horas hombre hoy</div><div class="value">192</div></div>
+          <div><div class="label">Horas hombre (mes)</div><div class="value">3,840</div></div>
+          <div><div class="label">Horas máquina hoy</div><div class="value">18.5</div></div>
+          <div><div class="label">Horas máquina (mes)</div><div class="value">334</div></div>
+          <div><div class="label">Productividad</div><div class="value pos">186 m²</div></div>
+        </div>
+        <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-top:1rem;">Este mismo indicador de productividad (186 m² por cuadrilla/mes) es el que aparece en el Dashboard Ejecutivo — calculado aquí, en el sitio, no estimado desde una oficina.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================= -->
+  <!-- MÓDULO 8 — FINANZAS                                      -->
+  <!-- ======================================================= -->
+  <section class="fase screen" id="modulo-finanzas">
+    <div class="fase-header">
+      <div class="fase-num">08</div>
+      <div class="fase-titles">
+        <span class="fase-tag">Módulo transversal · Tesorería, contabilidad y activos</span>
+        <h2>Finanzas</h2>
+        <p>Todo el dinero que entra por ventas y cobranza, y todo el que sale por obra, nómina e impuestos, converge aquí. Es el módulo que le dice a la gerencia si el negocio está sano más allá de si vendió mucho este mes.</p>
+      </div>
+    </div>
+
+    <div class="stage-group">
+      <h4>Tesorería operativa</h4>
+      <div class="modules-grid">
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Tesorería</h3><p>Vista consolidada de todas las cuentas y disponibilidad real de efectivo del grupo, no solo de un banco.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Caja</h3><p>Control de caja chica y cajas de obra por proyecto, con arqueos y autorización de gastos menores.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Bancos</h3><p>Múltiples cuentas, múltiples monedas si aplica, con saldo disponible vs. saldo contable en tiempo real.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Conciliación</h3><p>Cruce automático entre movimientos bancarios y registros contables, con partidas pendientes resaltadas.</p>
+          <div class="ai-tag"><b>IA</b> Detección de anomalías: montos duplicados, cheques no cobrados por más de 90 días.</div>
+        </div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Flujo de caja</h3><p>Proyección de entradas (ventas, cobranza) y salidas (obra, nómina, impuestos) día a día.</p>
+          <div class="ai-tag"><b>IA</b> Proyección con series de tiempo considerando estacionalidad de pagos de la cartera.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-group">
+      <h4>Planeación financiera</h4>
+      <div class="modules-grid">
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Presupuesto</h3><p>Presupuesto anual por proyecto y por departamento, con control de desviaciones mes a mes.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Centro de costos</h3><p>Cada gasto se etiqueta a un proyecto y a un departamento — sin esto, la utilidad por proyecto de la Fase 01 no se puede calcular.</p></div>
+      </div>
+    </div>
+
+    <div class="stage-group">
+      <h4>Contabilidad y cumplimiento</h4>
+      <div class="modules-grid">
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Contabilidad</h3><p>Libro diario, mayor y auxiliares integrados con ventas, cobranza y nómina — sin doble digitación.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Impuestos</h3><p>Cálculo y calendario de obligaciones fiscales, con alertas de vencimiento por jurisdicción.</p>
+          <div class="ai-tag"><b>IA</b> Recordatorios automáticos priorizados por monto y fecha de vencimiento.</div>
+        </div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Estados financieros</h3><p>Balance general, estado de resultados y flujo de efectivo generados directamente de la operación diaria.</p></div>
+      </div>
+    </div>
+
+    <div class="stage-group">
+      <h4>Activos fijos</h4>
+      <div class="modules-grid">
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Activos</h3><p>Registro de maquinaria, vehículos, equipo de obra y de oficina, con ubicación y responsable asignado.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Depreciaciones</h3><p>Depreciación mensual automática de activos tangibles según su vida útil, reflejada directo en contabilidad.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Amortizaciones</h3><p>Amortización de activos intangibles (licencias, software) — distinta de la amortización de créditos de la Fase 01.</p></div>
+      </div>
+    </div>
+
+    <!-- Conciliación bancaria -->
+    <div class="example-block" style="margin-top:.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Conciliación bancaria</span>
+        <span class="ex-label">Banco Nacional · Julio 2026</span>
+      </div>
+      <div class="ex-body">
+        <div class="recon-row"><span>Saldo según banco</span><span>$842,150.00</span></div>
+        <div class="recon-row"><span>+ Depósitos en tránsito</span><span class="pos">$5,360.00</span></div>
+        <div class="recon-row"><span>− Cheques en tránsito</span><span class="neg">($8,360.00)</span></div>
+        <div class="recon-row"><span>− Comisiones bancarias no registradas</span><span class="neg">($210.00)</span></div>
+        <div class="recon-row total"><span>Saldo conciliado</span><span>$838,940.00</span></div>
+        <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-top:1rem;">El saldo conciliado coincide con el saldo según libros — sin diferencias sin explicar. Cualquier partida que no calce automáticamente queda marcada para revisión manual.</p>
+      </div>
+    </div>
+
+    <!-- Centro de costos -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Centro de costos — presupuesto vs. ejecutado</span>
+        <span class="ex-label">Corte al mes actual</span>
+      </div>
+      <div class="ex-body">
+        <table class="compare-sys">
+          <thead><tr><th>Centro de costo</th><th>Presupuesto</th><th>Ejecutado</th><th>% Ejecución</th></tr></thead>
+          <tbody>
+            <tr><td><span class="sys-tag">Construcción</span></td><td>$420,000.00</td><td>$398,600.00</td><td style="color:var(--green);">95%</td></tr>
+            <tr class="highlight"><td><span class="sys-tag">Ventas y Mercadeo</span></td><td>$38,000.00</td><td>$41,200.00</td><td style="color:var(--red);">108%</td></tr>
+            <tr><td><span class="sys-tag">Administración</span></td><td>$52,000.00</td><td>$49,800.00</td><td style="color:var(--green);">96%</td></tr>
+            <tr><td><span class="sys-tag">Cobranza y Legal</span></td><td>$18,000.00</td><td>$15,400.00</td><td style="color:var(--green);">86%</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-top:1rem;">Ventas y Mercadeo se pasó del presupuesto en 8% — el sistema lo marca automáticamente en rojo apenas se cruza el 100%, sin esperar al cierre de mes.</p>
+      </div>
+    </div>
+
+    <!-- Activos fijos y depreciación -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Activos fijos, depreciación y amortización</span>
+        <span class="ex-label">Corte al mes actual</span>
+      </div>
+      <div class="ex-body">
+        <table class="compare-sys">
+          <thead><tr><th>Activo</th><th>Valor de adquisición</th><th>Vida útil</th><th>Cargo mensual</th><th>Valor en libros</th></tr></thead>
+          <tbody>
+            <tr><td><span class="sys-tag">Mezcladora de concreto</span><span class="sys-note">Depreciación</span></td><td>$18,500.00</td><td>60 meses</td><td>$308.33</td><td>$11,700.83</td></tr>
+            <tr><td><span class="sys-tag">Camión de volteo</span><span class="sys-note">Depreciación</span></td><td>$62,000.00</td><td>96 meses</td><td>$645.83</td><td>$48,020.83</td></tr>
+            <tr><td><span class="sys-tag">Equipo de cómputo</span><span class="sys-note">Depreciación</span></td><td>$14,200.00</td><td>36 meses</td><td>$394.44</td><td>$6,708.33</td></tr>
+            <tr class="highlight"><td><span class="sys-tag">Licencia ERP</span><span class="sys-note">Amortización (intangible)</span></td><td>$45,000.00</td><td>60 meses</td><td>$750.00</td><td>$33,750.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Estados financieros -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Estados financieros resumidos</span>
+        <span class="ex-label">Corte al mes actual</span>
+      </div>
+      <div class="ex-body">
+        <div class="fin-summary">
+          <div><div class="label">Activos totales</div><div class="value">$4.85M</div></div>
+          <div><div class="label">Pasivos totales</div><div class="value">$2.23M</div></div>
+          <div><div class="label">Patrimonio</div><div class="value">$2.62M</div></div>
+          <div><div class="label">Ingresos del mes</div><div class="value">$612,400</div></div>
+          <div><div class="label">Costos y gastos</div><div class="value">$498,900</div></div>
+          <div><div class="label">Utilidad neta</div><div class="value pos">$113,500</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Impuestos -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Calendario de obligaciones fiscales</span>
+        <span class="ex-label">Próximos vencimientos</span>
+      </div>
+      <div class="ex-body">
+        <div class="alert-list">
+          <div class="alert-item mid"><span class="a-tag">Vence 10/08</span> Retención en la fuente — $8,450.00 pendiente.</div>
+          <div class="alert-item mid"><span class="a-tag">Vence 15/08</span> IVA / ITBIS del mes — $34,200.00 pendiente.</div>
+          <div class="alert-item info"><span class="a-tag">Vence 30/08</span> Anticipo de impuesto sobre la renta — $22,100.00 pendiente.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================= -->
+  <!-- MÓDULO 9 — SISTEMA DE CRÉDITOS DIRECTOS                  -->
+  <!-- ======================================================= -->
+  <section class="fase screen" id="modulo-creditos-directos">
+    <div class="fase-header">
+      <div class="fase-num">09</div>
+      <div class="fase-titles">
+        <span class="fase-tag">Módulo transversal · Equivalente a un core bancario</span>
+        <h2>Sistema de Créditos Directos</h2>
+        <p>Desde que el cliente entrega su primer documento hasta que el crédito se cancela, se castiga o se refinancia — con las mismas reglas de un banco, adaptadas a que aquí el acreedor es la propia constructora.</p>
+      </div>
+    </div>
+
+    <!-- Flujo completo de 21 etapas -->
+    <div class="stage-group">
+      <h4>Originación — del prospecto al desembolso</h4>
+      <div class="stage-list">
+        <div class="stage-item"><span class="s-num">01</span><span class="s-name">Información del cliente</span></div>
+        <div class="stage-item"><span class="s-num">02</span><span class="s-name">Documentación</span></div>
+        <div class="stage-item"><span class="s-num">03</span><span class="s-name">Scoring</span></div>
+        <div class="stage-item"><span class="s-num">04</span><span class="s-name">Ingresos</span></div>
+        <div class="stage-item"><span class="s-num">05</span><span class="s-name">Gastos</span></div>
+        <div class="stage-item"><span class="s-num">06</span><span class="s-name">Capacidad de pago</span></div>
+        <div class="stage-item"><span class="s-num">07</span><span class="s-name">Garantías</span></div>
+        <div class="stage-item"><span class="s-num">08</span><span class="s-name">Codeudores</span></div>
+        <div class="stage-item"><span class="s-num">09</span><span class="s-name">Referencias</span></div>
+        <div class="stage-item"><span class="s-num">10</span><span class="s-name">Verificación</span></div>
+        <div class="stage-item"><span class="s-num">11</span><span class="s-name">Aprobación</span></div>
+        <div class="stage-item"><span class="s-num">12</span><span class="s-name">Contrato</span></div>
+        <div class="stage-item"><span class="s-num">13</span><span class="s-name">Desembolso</span></div>
+      </div>
+    </div>
+
+    <div class="stage-group">
+      <h4>Vida del crédito — del primer pago al cierre</h4>
+      <div class="stage-list">
+        <div class="stage-item"><span class="s-num">14</span><span class="s-name">Cobranza</span></div>
+        <div class="stage-item"><span class="s-num">15</span><span class="s-name">Refinanciación</span></div>
+        <div class="stage-item"><span class="s-num">16</span><span class="s-name">Reestructuración</span></div>
+        <div class="stage-item"><span class="s-num">17</span><span class="s-name">Castigos</span></div>
+        <div class="stage-item"><span class="s-num">18</span><span class="s-name">Mora</span></div>
+        <div class="stage-item"><span class="s-num">19</span><span class="s-name">Intereses</span></div>
+        <div class="stage-item"><span class="s-num">20</span><span class="s-name">Historial</span></div>
+        <div class="stage-item"><span class="s-num">21</span><span class="s-name">Alertas</span></div>
+      </div>
+    </div>
+
+    <!-- Cálculos automáticos -->
+    <div class="section-head" style="padding:0; max-width:none; margin:1rem 0 1.4rem;">
+      <span class="band-title">Cálculos automáticos</span>
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(1.4rem,2.2vw,1.9rem);text-transform:uppercase;color:var(--navy);margin:0;">Nada se calcula a mano</h2>
+    </div>
+    <div class="modules-grid">
+      <div class="module-card"><div class="m-eyebrow">Cálculo</div><h3>Monto financiado</h3><p>Precio de la unidad menos enganche, más gastos financiables si el producto lo permite.</p></div>
+      <div class="module-card"><div class="m-eyebrow">Cálculo</div><h3>Cuota inicial</h3><p>Enganche requerido según el producto (10%, 20% o 30%) y su cronograma de pago si es fraccionado.</p></div>
+      <div class="module-card"><div class="m-eyebrow">Cálculo</div><h3>Interés compuesto</h3><p>Base de los sistemas francés y alemán: capitaliza mes a mes sobre el saldo insoluto vigente.</p></div>
+      <div class="module-card"><div class="m-eyebrow">Cálculo</div><h3>Interés simple</h3><p>Usado en moras de corto plazo y en algunos productos de remodelación sin garantía hipotecaria.</p></div>
+      <div class="module-card"><div class="m-eyebrow">Cálculo</div><h3>Cuotas</h3><p>Fija (francés), decreciente (alemán) o creciente con pago final (americano) — recalculadas ante cualquier cambio.</p></div>
+      <div class="module-card"><div class="m-eyebrow">Cálculo</div><h3>Seguro</h3><p>Vida sobre saldo insoluto decreciente y daños fijo sobre valor de reconstrucción, prorrateados en la cuota.</p></div>
+      <div class="module-card"><div class="m-eyebrow">Cálculo</div><h3>Comisiones</h3><p>Apertura, avalúo y estudio legal — cobradas una vez o financiadas dentro del monto, según política.</p></div>
+      <div class="module-card"><div class="m-eyebrow">Cálculo</div><h3>Mora</h3><p>Interés moratorio adicional sobre cuotas vencidas, con tope legal y capitalización configurable.</p></div>
+      <div class="module-card"><div class="m-eyebrow">Cálculo</div><h3>Refinanciación</h3><p>Recalcula tasa y plazo sobre el saldo vigente cuando el cliente mejora su perfil de riesgo.</p></div>
+    </div>
+
+    <!-- Sistemas y modalidades soportadas -->
+    <div class="section-head" style="padding:0; max-width:none; margin:2rem 0 1.4rem;">
+      <span class="band-title">Soporta</span>
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(1.4rem,2.2vw,1.9rem);text-transform:uppercase;color:var(--navy);margin:0;">Sistemas y modalidades</h2>
+      <p class="desc" style="margin-top:.4rem;">Ya calculados con números reales en el módulo de Crédito y Originación (Fase 01) — aquí quedan formalizados como capacidades soportadas por el core.</p>
+    </div>
+    <div class="integrations" style="margin-top:0;">
+      <span>Sistema Francés</span>
+      <span>Sistema Alemán</span>
+      <span>Sistema Americano</span>
+      <span>Cuotas variables</span>
+      <span>Cuotas extraordinarias</span>
+      <span>Pago anticipado</span>
+      <span>Cancelación anticipada</span>
+    </div>
+
+    <!-- Documentación -->
+    <div class="example-block" style="margin-top:2rem;">
+      <div class="ex-head">
+        <span class="ex-title">Documentación del expediente</span>
+        <span class="ex-label">Etapa 02</span>
+      </div>
+      <div class="ex-body">
+        <div class="doc-check">
+          <div class="d-row"><span>Cédula de identidad</span><span class="d-status done">Completo</span></div>
+          <div class="d-row"><span>Constancia salarial (últimos 3 meses)</span><span class="d-status done">Completo</span></div>
+          <div class="d-row"><span>Estados de cuenta bancarios</span><span class="d-status done">Completo</span></div>
+          <div class="d-row"><span>Referencias comerciales y personales</span><span class="d-status done">Completo</span></div>
+          <div class="d-row"><span>Avalúo de la garantía</span><span class="d-status pending">Pendiente</span></div>
+          <div class="d-row"><span>Certificado de libertad de gravamen</span><span class="d-status pending">Pendiente</span></div>
+        </div>
+        <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-top:1rem;">El expediente no avanza a la etapa de aprobación mientras existan documentos pendientes — el sistema bloquea el paso automáticamente.</p>
+      </div>
+    </div>
+
+    <!-- Garantías y codeudores -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Garantías y codeudores</span>
+        <span class="ex-label">Etapas 07 y 08</span>
+      </div>
+      <div class="ex-body">
+        <table class="compare-sys">
+          <thead><tr><th>Tipo</th><th>Descripción</th><th>Valor</th><th>Cobertura</th></tr></thead>
+          <tbody>
+            <tr class="highlight"><td><span class="sys-tag">Garantía hipotecaria</span></td><td>Unidad Altavista · Torre B · 4B</td><td>$58,900.00</td><td>100% del crédito</td></tr>
+            <tr><td><span class="sys-tag">Codeudor</span></td><td>R. Solano Méndez · hermano del titular</td><td>Ingreso $1,800/mes</td><td>Score 718</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Verificación y aprobación -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Verificación y aprobación</span>
+        <span class="ex-label">Etapas 10 y 11</span>
+      </div>
+      <div class="ex-body">
+        <div class="doc-check">
+          <div class="d-row"><span>Verificación de identidad</span><span class="d-status done">Completada</span></div>
+          <div class="d-row"><span>Verificación de ingresos con empleador</span><span class="d-status done">Completada</span></div>
+          <div class="d-row"><span>Verificación de referencias</span><span class="d-status done">Completada</span></div>
+          <div class="d-row"><span>Verificación de la garantía (avalúo)</span><span class="d-status pending">En proceso</span></div>
+          <div class="d-row"><span>Comité de aprobación</span><span class="d-status pending">Pendiente de verificación de garantía</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Castigos -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Castigo de cartera</span>
+        <span class="ex-label">Etapa 17 · +240 días de mora</span>
+      </div>
+      <div class="ex-body">
+        <div class="cf-row"><span class="k">Saldo insoluto al castigo</span><span class="v">$38,400.00</span></div>
+        <div class="cf-row"><span class="k">Días de mora</span><span class="v" style="color:var(--red);">247</span></div>
+        <div class="cf-row"><span class="k">Fecha de castigo contable</span><span class="v">15/03/2026</span></div>
+        <div class="cf-row"><span class="k">Garantía en proceso de ejecución</span><span class="v"><span class="badge crit">Sí</span></span></div>
+        <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-top:1rem;">El castigo saca el saldo de la cartera activa para efectos contables, pero la gestión de cobranza extrajudicial y la ejecución de la garantía hipotecaria continúan por separado.</p>
+      </div>
+    </div>
+
+    <!-- Alertas -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Alertas del sistema</span>
+        <span class="ex-label">Etapa 21 · Tiempo real</span>
+      </div>
+      <div class="ex-body">
+        <div class="alert-list">
+          <div class="alert-item"><span class="a-tag">Crítica</span> 3 créditos entran a mora en los próximos 5 días.</div>
+          <div class="alert-item mid"><span class="a-tag">Media</span> Garantía de la unidad Mirador · Lote 09 sin avalúo vigente hace 14 meses.</div>
+          <div class="alert-item mid"><span class="a-tag">Media</span> Codeudor de un crédito activo con score por debajo de 600.</div>
+          <div class="alert-item info"><span class="a-tag">Info</span> 2 clientes califican automáticamente para refinanciamiento por mejora de score.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================= -->
+  <!-- MÓDULO 10 — COBRANZA                                     -->
+  <!-- ======================================================= -->
+  <section class="fase screen" id="modulo-cobranza">
+    <div class="fase-header">
+      <div class="fase-num">10</div>
+      <div class="fase-titles">
+        <span class="fase-tag">Módulo transversal · Contacto con el cliente en mora</span>
+        <h2>Cobranza</h2>
+        <p>La Fase 02 ya calcula la mora y prioriza a quién gestionar primero. Este módulo es el que ejecuta esa gestión todos los días: qué canal usar, qué se prometió, quién visitó a quién y qué recibo quedó como comprobante.</p>
+      </div>
+    </div>
+
+    <div class="stage-group">
+      <h4>Gestión y seguimiento</h4>
+      <div class="modules-grid">
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Calendario</h3><p>Agenda diaria de gestiones: quién vence hoy, quién mañana y quién ya está en mora crítica.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Alertas</h3><p>Avisos automáticos cuando un cliente cambia de tramo de mora o rompe una promesa de pago.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Mora</h3><p>Tramos de atraso (1–30, 31–60, +60 días) heredados de la Fase 02, con historial de evolución por cliente.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Intereses</h3><p>Interés moratorio calculado día a día sobre la cuota vencida, con tope legal configurable por producto.</p></div>
+      </div>
+    </div>
+
+    <div class="stage-group">
+      <h4>Canales de contacto</h4>
+      <div class="modules-grid">
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>WhatsApp</h3><p>Recordatorios y negociación por el canal que el cliente realmente revisa, con confirmación de lectura.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>SMS</h3><p>Respaldo para clientes sin WhatsApp activo o como aviso corto de vencimiento inminente.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Email</h3><p>Notificaciones formales — estados de cuenta, avisos de mora con respaldo legal.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Llamadas IA</h3><p>Agente de voz que gestiona el primer y segundo recordatorio, registra promesas y escala a un cobrador humano si detecta riesgo.</p>
+          <div class="ai-tag"><b>IA</b> Resume cada llamada, detecta tono y decide si continuar en automático o transferir.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-group">
+      <h4>Compromisos y evidencia</h4>
+      <div class="modules-grid">
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Promesas de pago</h3><p>Fecha y monto comprometido por el cliente, con seguimiento automático de cumplimiento.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Visitas</h3><p>Gestión presencial para los casos que no responden a ningún canal remoto, con resultado y próxima acción.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Recibos</h3><p>Comprobante de cada pago recibido, con el saldo actualizado del crédito al momento de emitirlo.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Facturas</h3><p>Documento fiscal para comisiones, seguros o servicios asociados al crédito, integrado con Impuestos.</p></div>
+      </div>
+    </div>
+
+    <!-- Calendario de cobranza -->
+    <div class="example-block" style="margin-top:.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Calendario de gestión — hoy</span>
+        <span class="ex-label">Calendario</span>
+      </div>
+      <div class="ex-body">
+        <table class="compare-sys">
+          <thead><tr><th>Cliente</th><th>Vencimiento</th><th>Monto</th><th>Canal sugerido</th></tr></thead>
+          <tbody>
+            <tr><td><span class="sys-tag">Molina Ortega, P.</span></td><td>Hoy</td><td>$598.00</td><td>Llamada IA (2º recordatorio)</td></tr>
+            <tr class="highlight"><td><span class="sys-tag">Ibarra Cruz, S.</span></td><td>Mañana</td><td>$740.00</td><td>WhatsApp</td></tr>
+            <tr><td><span class="sys-tag">Contreras Ríos, A.</span></td><td>Vencida hace 96 días</td><td>$811.00</td><td>Visita presencial</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Gestión multicanal -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Gestión multicanal</span>
+        <span class="ex-label">WhatsApp · SMS · Email</span>
+      </div>
+      <div class="ex-body">
+        <div class="channel-log">
+          <div class="channel-row">
+            <span class="ch-tag">WhatsApp</span>
+            <div class="ch-body">Ibarra Cruz, S.: "Recordatorio: tu cuota de $740.00 vence mañana 23/07."<span class="ch-status">Leído · 22/07 07:14</span></div>
+          </div>
+          <div class="channel-row">
+            <span class="ch-tag">SMS</span>
+            <div class="ch-body">Molina Ortega, P.: "Cuota vencida hace 47 días. Contactar a cobranza al (809) 555-0142."<span class="ch-status">Entregado · 22/07 09:02</span></div>
+          </div>
+          <div class="channel-row">
+            <span class="ch-tag">Email</span>
+            <div class="ch-body">Contreras Ríos, A.: Aviso formal de mora — Crédito NX-2024-0091.<span class="ch-status">Sin abrir · enviado hace 5 días</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Llamada IA -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Llamada con agente de IA</span>
+        <span class="ex-label">Llamadas IA</span>
+      </div>
+      <div class="ex-body">
+        <div class="call-card">
+          <div class="c-meta">Molina Ortega, P. · Duración 3:24 · 21/07/2026 10:15</div>
+          <div class="c-summary">"El cliente indicó dificultades temporales de ingresos. Se comprometió a pagar el 28/07. Tono cooperativo, sin señales de riesgo alto."</div>
+          <div class="cf-row"><span class="k">Resultado</span><span class="v">Promesa de pago registrada</span></div>
+          <div class="cf-row"><span class="k">Monto y fecha prometidos</span><span class="v">$598.00 · 28/07/2026</span></div>
+          <div class="cf-row"><span class="k">Escalado a cobrador humano</span><span class="v"><span class="badge ok">No fue necesario</span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Promesas de pago -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Promesas de pago</span>
+        <span class="ex-label">Seguimiento de cumplimiento</span>
+      </div>
+      <div class="ex-body">
+        <table class="compare-sys">
+          <thead><tr><th>Cliente</th><th>Monto prometido</th><th>Fecha prometida</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td><span class="sys-tag">Molina Ortega, P.</span></td><td>$598.00</td><td>28/07/2026</td><td><span class="badge warn">Pendiente</span></td></tr>
+            <tr class="highlight"><td><span class="sys-tag">Ibarra Cruz, S.</span></td><td>$740.00</td><td>15/07/2026</td><td><span class="badge ok">Cumplida</span></td></tr>
+            <tr><td><span class="sys-tag">Delgado Nova, R.</span></td><td>$612.00</td><td>10/07/2026</td><td><span class="badge crit">Incumplida</span></td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-top:1rem;">Una promesa incumplida sube automáticamente la prioridad del cliente en el calendario de gestión del día siguiente.</p>
+      </div>
+    </div>
+
+    <!-- Visitas -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Visitas de cobranza</span>
+        <span class="ex-label">Gestión presencial</span>
+      </div>
+      <div class="ex-body">
+        <table class="compare-sys">
+          <thead><tr><th>Fecha</th><th>Cliente</th><th>Resultado</th><th>Próxima acción</th></tr></thead>
+          <tbody>
+            <tr><td>12/07/2026</td><td><span class="sys-tag">Molina Ortega, P.</span></td><td>Compromiso verbal de pago</td><td>Confirmar por WhatsApp</td></tr>
+            <tr class="highlight"><td>18/07/2026</td><td><span class="sys-tag">Contreras Ríos, A.</span></td><td>No se encontraba, se dejó citatorio</td><td>Segunda visita 25/07</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Mora e intereses -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Mora e intereses moratorios</span>
+        <span class="ex-label">Tasa moratoria: 0.06% diario</span>
+      </div>
+      <div class="ex-body">
+        <table class="compare-sys">
+          <thead><tr><th>Cliente</th><th>Días mora</th><th>Cuota vencida</th><th>Interés moratorio</th><th>Total a pagar</th></tr></thead>
+          <tbody>
+            <tr><td><span class="sys-tag">Molina Ortega, P.</span></td><td>47</td><td>$598.00</td><td>$16.87</td><td>$614.87</td></tr>
+            <tr class="highlight"><td><span class="sys-tag">Contreras Ríos, A.</span></td><td>96</td><td>$811.00</td><td>$46.71</td><td>$857.71</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Recibos y facturas -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Recibo de pago</span>
+        <span class="ex-label">Recibos · Facturas</span>
+      </div>
+      <div class="ex-body">
+        <div class="receipt-card">
+          <div class="r-title">RECIBO No. REC-2026-04521</div>
+          <div class="cf-row"><span class="k">Cliente</span><span class="v">Ibarra Cruz, S.</span></div>
+          <div class="cf-row"><span class="k">Concepto</span><span class="v">Cuota crédito NX-2024-0091 + seguros</span></div>
+          <div class="cf-row"><span class="k">Monto</span><span class="v">$740.00</span></div>
+          <div class="cf-row"><span class="k">Fecha</span><span class="v">22/07/2026</span></div>
+          <div class="cf-row"><span class="k">Método</span><span class="v">Transferencia bancaria</span></div>
+          <div class="cf-row"><span class="k">Saldo posterior del crédito</span><span class="v">$58,160.00</span></div>
+        </div>
+        <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-top:1rem;">Toda comisión o servicio asociado (avalúos, gastos legales) genera además su factura fiscal correspondiente, enlazada al calendario de Impuestos de la Fase de Finanzas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================= -->
+  <!-- MÓDULO 12 — MAQUINARIA                                   -->
+  <!-- ======================================================= -->
+  <section class="fase screen" id="modulo-maquinaria">
+    <div class="fase-header">
+      <div class="fase-num">12</div>
+      <div class="fase-titles">
+        <span class="fase-tag">Módulo transversal · Flota y equipo pesado</span>
+        <h2>Maquinaria</h2>
+        <p>El Módulo 07 registra las horas máquina del día a día en cada obra; este módulo administra la flota completa como activo de la empresa — dónde está cada equipo, cuánto combustible consume, cuándo le toca mantenimiento y si está asegurado.</p>
+      </div>
+    </div>
+
+    <div class="stage-group">
+      <h4>Flota</h4>
+      <div class="modules-grid">
+        <div class="module-card"><div class="m-eyebrow">Tipo de equipo</div><h3>Retroexcavadoras</h3><p>Excavación y movimiento de tierra — las de mayor costo de mantenimiento por hora de toda la flota.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Tipo de equipo</div><h3>Camiones</h3><p>Volteo y transporte de materiales entre proveedor, bodega y obra.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Tipo de equipo</div><h3>Grúas</h3><p>Izaje en obras de varios niveles — su inspección de cable y estructura es la más regulada de todas.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Tipo de equipo</div><h3>Mezcladoras</h3><p>Producción de concreto en sitio cuando no conviene traer concreto premezclado.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Tipo de equipo</div><h3>Compactadoras</h3><p>Preparación de terreno y bases — uso intensivo en la etapa de cimentación de cada proyecto.</p></div>
+      </div>
+    </div>
+
+    <div class="stage-group">
+      <h4>Operación diaria</h4>
+      <div class="modules-grid">
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Consumo</h3><p>Litros de combustible y otros insumos por equipo, comparados contra su rendimiento histórico.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>GPS</h3><p>Ubicación en tiempo real de toda la flota, esté o no dentro del perímetro de una obra.</p>
+          <div class="ai-tag"><b>IA</b> Alerta cuando un equipo se aleja de su ruta o proyecto asignado sin autorización.</div>
+        </div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Horas</h3><p>Horas de uso acumuladas por equipo, base para programar mantenimiento por uso real, no solo por fecha.</p></div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Combustible</h3><p>Costo de combustible por proyecto y por equipo, integrado directo al centro de costos de Finanzas.</p></div>
+      </div>
+    </div>
+
+    <div class="stage-group">
+      <h4>Mantenimiento y protección</h4>
+      <div class="modules-grid">
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Mantenimiento</h3><p>Calendario preventivo por horas o por fecha, con alertas antes de que el equipo llegue al límite.</p>
+          <div class="ai-tag"><b>IA</b> Predice fallas según patrones de uso y consumo anómalo de combustible.</div>
+        </div>
+        <div class="module-card"><div class="m-eyebrow">Componente</div><h3>Seguros</h3><p>Pólizas de daños, robo y responsabilidad civil por equipo o por flota, con vigencia y prima.</p></div>
+      </div>
+    </div>
+
+    <!-- Inventario de flota -->
+    <div class="example-block" style="margin-top:.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Inventario de flota</span>
+        <span class="ex-label">Corte al mes actual</span>
+      </div>
+      <div class="ex-body">
+        <table class="compare-sys">
+          <thead><tr><th>Tipo</th><th>Unidades</th><th>Antigüedad promedio</th><th>Estado operativo</th></tr></thead>
+          <tbody>
+            <tr><td><span class="sys-tag">Retroexcavadoras</span></td><td>4</td><td>3.2 años</td><td>4 operativas</td></tr>
+            <tr class="highlight"><td><span class="sys-tag">Camiones</span></td><td>7</td><td>5.1 años</td><td>6 operativos, 1 en taller</td></tr>
+            <tr><td><span class="sys-tag">Grúas</span></td><td>2</td><td>2.0 años</td><td>2 operativas</td></tr>
+            <tr><td><span class="sys-tag">Mezcladoras</span></td><td>6</td><td>4.4 años</td><td>5 operativas, 1 en mantenimiento</td></tr>
+            <tr><td><span class="sys-tag">Compactadoras</span></td><td>3</td><td>6.8 años</td><td>3 operativas</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Ficha de equipo -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Ficha de equipo</span>
+        <span class="ex-label">RX-014</span>
+      </div>
+      <div class="ex-body">
+        <div class="cf-row"><span class="k">Equipo</span><span class="v">Retroexcavadora CAT 320</span></div>
+        <div class="cf-row"><span class="k">Proyecto asignado</span><span class="v">Condominio Altavista</span></div>
+        <div class="cf-row"><span class="k">Horas acumuladas</span><span class="v">3,240 h</span></div>
+        <div class="cf-row"><span class="k">Próximo mantenimiento</span><span class="v">3,300 h <span class="sys-note" style="display:inline;color:var(--amber);">(en 60 h)</span></span></div>
+        <div class="cf-row"><span class="k">Ubicación GPS actual</span><span class="v">18.4861, −69.9312</span></div>
+        <div class="cf-row"><span class="k">Estado</span><span class="v"><span class="badge ok">Operativo</span></span></div>
+      </div>
+    </div>
+
+    <!-- Consumo de combustible -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Consumo de combustible por equipo</span>
+        <span class="ex-label">Mes actual</span>
+      </div>
+      <div class="ex-body">
+        <table class="compare-sys">
+          <thead><tr><th>Equipo</th><th>Consumo</th><th>Costo</th><th>Rendimiento</th></tr></thead>
+          <tbody>
+            <tr><td><span class="sys-tag">Retroexcavadora RX-014</span></td><td>620 L</td><td>$1,178.00</td><td>5.2 L/hora</td></tr>
+            <tr><td><span class="sys-tag">Grúa torre</span></td><td>410 L</td><td>$779.00</td><td>3.8 L/hora</td></tr>
+            <tr class="highlight"><td><span class="sys-tag">Camión de volteo #3</span></td><td>890 L</td><td>$1,691.00</td><td>2.9 km/L</td></tr>
+            <tr><td><span class="sys-tag">Mezcladora #2</span></td><td>340 L</td><td>$646.00</td><td>6.1 L/hora</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- GPS de flota -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Rastreo GPS de la flota</span>
+        <span class="ex-label">Tiempo real</span>
+      </div>
+      <div class="ex-body">
+        <div class="gps-row"><span class="g-name">Grúa torre</span><span class="g-coords">18.4861, −69.9312</span><span>hace 1 min</span><span class="badge ok">En sitio</span></div>
+        <div class="gps-row"><span class="g-name">Retroexcavadora RX-014</span><span class="g-coords">18.4863, −69.9309</span><span>hace 2 min</span><span class="badge ok">En sitio</span></div>
+        <div class="gps-row"><span class="g-name">Camión de volteo #3</span><span class="g-coords">18.4790, −69.9280</span><span>hace 4 min</span><span class="badge ok">Dentro de ruta</span></div>
+        <div class="gps-row" style="border-bottom:none;"><span class="g-name">Camión de volteo #5</span><span class="g-coords">18.5300, −69.9600</span><span>hace 38 min</span><span class="badge crit">Fuera de ruta</span></div>
+        <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-top:1rem;">El camión #5 está a más de 5 km de cualquier proyecto activo sin una entrega asignada — el sistema lo marca para que logística confirme el motivo.</p>
+      </div>
+    </div>
+
+    <!-- Mantenimiento -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Mantenimiento preventivo</span>
+        <span class="ex-label">Alertas activas</span>
+      </div>
+      <div class="ex-body">
+        <div class="alert-list">
+          <div class="alert-item"><span class="a-tag">Crítica</span> Grúa torre — inspección de cable de izaje vencida hace 12 días.</div>
+          <div class="alert-item mid"><span class="a-tag">Media</span> Mezcladora #2 llega a las 3,000 h de uso en 4 días — mantenimiento programado.</div>
+          <div class="alert-item info"><span class="a-tag">Info</span> Retroexcavadora RX-014 — mantenimiento preventivo completado ayer.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seguros -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Seguros de maquinaria</span>
+        <span class="ex-label">Pólizas vigentes</span>
+      </div>
+      <div class="ex-body">
+        <table class="compare-sys">
+          <thead><tr><th>Equipo</th><th>Aseguradora</th><th>Cobertura</th><th>Vigencia</th><th>Prima anual</th></tr></thead>
+          <tbody>
+            <tr class="highlight"><td><span class="sys-tag">Grúa torre</span></td><td>Seguros Universal</td><td>Todo riesgo + resp. civil</td><td>Vence 14/11/2026</td><td>$4,200.00</td></tr>
+            <tr><td><span class="sys-tag">Retroexcavadora RX-014</span></td><td>Seguros Universal</td><td>Daños y robo</td><td>Vence 02/09/2026</td><td>$1,850.00</td></tr>
+            <tr><td><span class="sys-tag">Flota de camiones (7)</span></td><td>La Colonial</td><td>Resp. civil + daños a terceros</td><td>Vence 30/06/2027</td><td>$9,600.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================= -->
+  <!-- FASE 01 — CIMIENTOS                                      -->
+  <!-- ======================================================= -->
+  <section class="fase screen" id="fase-01">
+    <div class="fase-header">
+      <div class="fase-num">01</div>
+      <div class="fase-titles">
+        <span class="fase-tag">Fase de implementación · Núcleo comercial y financiero</span>
+        <h2>Cimientos</h2>
+        <p>Lo primero que se vacía en cualquier obra: aquí vive la venta, el inventario de unidades y el motor de crédito. Si esta base no es sólida, todo lo que se construya encima —cobranza, contabilidad, IA— hereda el problema.</p>
+      </div>
+    </div>
+
+    <div class="modules-grid">
+      <div class="module-card">
+        <div class="m-eyebrow">Módulo</div>
+        <h3>Proyectos y Obra</h3>
+        <p>Etapas, unidades (lote, casa, apartamento), presupuesto vs. real y cronograma ligado a desembolsos por avance.</p>
+        <div class="ai-tag"><b>IA</b> Predicción de sobrecostos y retrasos según histórico de proyectos similares.</div>
+      </div>
+      <div class="module-card">
+        <div class="m-eyebrow">Módulo</div>
+        <h3>Inventario de Unidades</h3>
+        <p>Catálogo de casas/apartamentos con estado en tiempo real: disponible, apartada, en crédito, entregada.</p>
+        <div class="ai-tag"><b>IA</b> Pricing dinámico sugerido según demanda y velocidad de venta histórica.</div>
+      </div>
+      <div class="module-card">
+        <div class="m-eyebrow">Módulo</div>
+        <h3>CRM — Ventas y Clientes</h3>
+        <p>Pipeline completo del prospecto: visita, precalificación, firma, entrega. Ficha única de cliente con documentos.</p>
+        <div class="ai-tag"><b>IA</b> Lead scoring y chatbot de precalificación disponible 24/7.</div>
+      </div>
+      <div class="module-card">
+        <div class="m-eyebrow">Módulo</div>
+        <h3>Crédito y Originación</h3>
+        <p>Motor de interés simple/compuesto, sistemas francés, alemán y americano, tasas mixtas y periodos de gracia.</p>
+        <div class="ai-tag"><b>IA</b> Scoring crediticio propio entrenado con el histórico de pago de tu cartera.</div>
+      </div>
+    </div>
+
+    <div class="example-block" id="simulador">
+      <div class="ex-head">
+        <span class="ex-title">Simulador de crédito (sistema francés)</span>
+        <span class="ex-label">Crédito y Originación</span>
+      </div>
+      <div class="ex-body">
+        <div class="sim-grid">
+          <div class="sim-controls">
+            <label>Monto financiado (USD)</label>
+            <input type="number" id="monto" value="68000" step="500">
+
+            <label>Tasa de interés anual <span class="range-val" id="tasaVal">14.5%</span></label>
+            <input type="range" id="tasa" min="4" max="28" step="0.1" value="14.5">
+
+            <label>Plazo <span class="range-val" id="plazoVal">180 meses</span></label>
+            <input type="range" id="plazo" min="12" max="360" step="6" value="180">
+
+            <label>Meses de gracia (solo interés)</label>
+            <input type="number" id="gracia" value="6" min="0" max="24">
+
+            <label>Sistema de amortización</label>
+            <select id="sistema">
+              <option value="frances">Francés — cuota fija</option>
+              <option value="aleman">Alemán — capital fijo</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="sim-summary">
+              <div><div class="label">Cuota mensual</div><div class="value amber" id="outCuota">—</div></div>
+              <div><div class="label">Total intereses</div><div class="value" id="outInteres">—</div></div>
+              <div><div class="label">Total a pagar</div><div class="value" id="outTotal">—</div></div>
+            </div>
+
+            <table class="amort" id="tablaAmort">
+              <thead>
+                <tr><th>Cuota</th><th>Saldo inicial</th><th>Interés</th><th>Capital</th><th>Cuota</th><th>Saldo final</th></tr>
+              </thead>
+              <tbody id="amortBody"></tbody>
+              <tfoot><tr id="amortFootRow"></tr></tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Ejemplo — Pipeline de ventas</span>
+        <span class="ex-label">CRM · Ventas y Clientes</span>
+      </div>
+      <div class="ex-body">
+        <div class="kanban">
+          <div class="kanban-col">
+            <h4>Prospecto</h4>
+            <div class="lead-card"><div class="name">Familia Rojas Peña</div><div class="meta">Condominio Altavista · Torre B</div><span class="score">Lead 82</span></div>
+            <div class="lead-card"><div class="name">J. Fernández</div><div class="meta">Casas Mirador · Lote 14</div><span class="score">Lead 54</span></div>
+          </div>
+          <div class="kanban-col">
+            <h4>Precalificación</h4>
+            <div class="lead-card"><div class="name">M. Vargas Soto</div><div class="meta">Ingresos verificados</div><span class="score">Score 701</span></div>
+          </div>
+          <div class="kanban-col">
+            <h4>Firma</h4>
+            <div class="lead-card"><div class="name">Familia Guzmán</div><div class="meta">Promesa enviada</div><span class="score">Score 742</span></div>
+          </div>
+          <div class="kanban-col">
+            <h4>Entregado</h4>
+            <div class="lead-card"><div class="name">R. Delgado Nova</div><div class="meta">Casas Mirador · Lote 03</div><span class="score">Al día</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head" id="creditos-detalle" style="padding:0; max-width:none; margin:2.6rem 0 1.6rem;">
+      <span class="band-title">Módulo en detalle</span>
+      <h2 style="font-family:var(--font-display);font-weight:800;font-size:clamp(1.5rem,2.4vw,2.1rem);text-transform:uppercase;color:var(--navy);margin:0;">Crédito y Originación</h2>
+      <p class="desc" style="margin-top:.5rem;">Quince vistas reales del motor de crédito: fichas de cliente, comparativos de sistemas y tasas, el efecto de abonos, gracia, periodicidad, refinanciamiento, liquidación anticipada, historial de pago y seguros asociados.</p>
+    </div>
+
+    <!-- Ficha de crédito del cliente -->
+    <div class="example-block">
+      <div class="ex-head">
+        <span class="ex-title">Ficha de crédito del cliente</span>
+        <span class="ex-label">Crédito y Originación</span>
+      </div>
+      <div class="ex-body">
+        <div class="credit-file">
+          <div>
+            <div class="cf-id">CRÉDITO NX-2024-0187</div>
+            <h3>Familia Guzmán Solano</h3>
+            <div class="cf-sub">Condominio Altavista · Torre B · Apto 4B</div>
+            <div class="cf-row"><span class="k">Monto original</span><span class="v">$58,900.00</span></div>
+            <div class="cf-row"><span class="k">Tasa anual</span><span class="v">13.2%</span></div>
+            <div class="cf-row"><span class="k">Plazo</span><span class="v">180 meses</span></div>
+            <div class="cf-row"><span class="k">Sistema</span><span class="v">Francés — cuota fija</span></div>
+            <div class="cf-row"><span class="k">Cuotas pagadas</span><span class="v">42 / 180</span></div>
+            <div class="cf-row"><span class="k">Saldo insoluto actual</span><span class="v">$51,240.18</span></div>
+            <div class="cf-row"><span class="k">Próxima cuota</span><span class="v">$820.14 · vence 05/08/2026</span></div>
+            <div class="progress-track"><span style="width:23%;"></span></div>
+            <div class="progress-caption"><span>23% amortizado</span><span>138 cuotas restantes</span></div>
+          </div>
+          <div>
+            <h5 style="font-family:var(--font-mono);font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 .8rem;">Desglose de la cuota mensual ($820.14)</h5>
+            <div class="breakdown-bar">
+              <div class="bd-capital" style="width:74.7%;">$612.30</div>
+              <div class="bd-interes" style="width:22.9%;">$187.84</div>
+              <div class="bd-seguro-vida" style="width:1.5%;"></div>
+              <div class="bd-seguro-danos" style="width:0.9%;"></div>
+            </div>
+            <div class="bd-legend">
+              <span><i style="background:var(--navy);"></i>Capital $612.30</span>
+              <span><i style="background:var(--amber);"></i>Interés $187.84</span>
+              <span><i style="background:var(--blueline);"></i>Seguro de vida $12.50</span>
+              <span><i style="background:var(--ink-soft);"></i>Seguro de daños $7.50</span>
+            </div>
+            <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-top:1.2rem;">A estas alturas del crédito el capital ya pesa más que el interés en la cuota — lo contrario de lo que ocurría en la cuota 1, donde el interés representaba más del 65%. El sistema recalcula esta proporción cuota a cuota, sin intervención manual.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparativo de sistemas -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Mismo crédito, tres sistemas de amortización</span>
+        <span class="ex-label">$50,000 · 12% anual · 120 meses</span>
+      </div>
+      <div class="ex-body">
+        <table class="compare-sys">
+          <thead>
+            <tr><th>Sistema</th><th>Cuota inicial</th><th>Cuota final</th><th>Total interés pagado</th><th>Perfil</th></tr>
+          </thead>
+          <tbody>
+            <tr class="highlight">
+              <td><span class="sys-tag">Francés</span><span class="sys-note">Cuota fija todo el plazo</span></td>
+              <td>$717.36</td><td>$717.36</td><td>$36,083.20</td>
+              <td>Previsible para el cliente</td>
+            </tr>
+            <tr>
+              <td><span class="sys-tag">Alemán</span><span class="sys-note">Capital fijo, cuota decreciente</span></td>
+              <td>$916.67</td><td>$420.83</td><td>$30,250.00</td>
+              <td>Menos interés total, cuota inicial más alta</td>
+            </tr>
+            <tr>
+              <td><span class="sys-tag">Americano</span><span class="sys-note">Solo interés + pago final</span></td>
+              <td>$500.00</td><td>$50,500.00 <span class="sys-note" style="display:inline;">(balón)</span></td><td>$60,000.00</td>
+              <td>Cuota baja, capital intacto hasta el final</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-top:1rem;">Mismo monto, misma tasa, mismo plazo — y una diferencia de <strong style="color:var(--navy);">$29,750</strong> en interés total entre el sistema más caro (americano) y el más barato (alemán). El motor de crédito calcula los tres en tiempo real para que ventas elija el que corresponde al producto, no el que sea más fácil de programar.</p>
+      </div>
+    </div>
+
+    <!-- Abono extraordinario -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Abono extraordinario a capital</span>
+        <span class="ex-label">Crédito NX-2024-0187</span>
+      </div>
+      <div class="ex-body">
+        <div class="extra-payment">
+          <div class="ep-card">
+            <h5>Sin abono</h5>
+            <div class="cf-row"><span class="k">Saldo actual</span><span class="v">$51,240.18</span></div>
+            <div class="cf-row"><span class="k">Cuota mensual</span><span class="v">$820.14</span></div>
+            <div class="cf-row"><span class="k">Cuotas restantes</span><span class="v">138</span></div>
+            <div class="cf-row"><span class="k">Fecha de liquidación</span><span class="v">Feb. 2038</span></div>
+          </div>
+          <div class="ep-card cut">
+            <h5>Con abono de $5,000 hoy — plazo se acorta</h5>
+            <div class="cf-row"><span class="k">Nuevo saldo</span><span class="v">$46,240.18</span></div>
+            <div class="cf-row"><span class="k">Cuota mensual</span><span class="v">$820.14 <span class="sys-note" style="display:inline;">(sin cambio)</span></span></div>
+            <div class="cf-row"><span class="k">Cuotas restantes</span><span class="v">115 <span class="sys-note" style="display:inline;color:var(--green);">(−23)</span></span></div>
+            <div class="cf-row"><span class="k">Fecha de liquidación</span><span class="v">Jul. 2036 <span class="sys-note" style="display:inline;color:var(--green);">(−19 meses)</span></span></div>
+          </div>
+        </div>
+        <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-top:1.1rem;">El cliente elige el modo: acortar plazo manteniendo la cuota (arriba) o mantener el plazo y bajar la cuota. El motor recalcula la tabla de amortización completa desde la cuota siguiente, sin tocar el historial ya pagado.</p>
+      </div>
+    </div>
+
+    <!-- Reestructuración por mora -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Reestructuración por mora</span>
+        <span class="ex-label">Contreras Ríos, A. · 96 días de atraso</span>
+      </div>
+      <div class="ex-body">
+        <div class="before-after">
+          <div class="ba-col before">
+            <div class="ba-tag">Antes — crédito original</div>
+            <div class="cf-row"><span class="k">Saldo insoluto</span><span class="v">$62,300.00</span></div>
+            <div class="cf-row"><span class="k">Cuota</span><span class="v">$811.00</span></div>
+            <div class="cf-row"><span class="k">Interés moratorio acumulado</span><span class="v" style="color:var(--red);">$1,340.20</span></div>
+            <div class="cf-row"><span class="k">Estado</span><span class="v"><span class="badge crit">+60 días</span></span></div>
+          </div>
+          <div class="ba-arrow">→</div>
+          <div class="ba-col after">
+            <div class="ba-tag">Después — plan reestructurado</div>
+            <div class="cf-row"><span class="k">Nuevo saldo base</span><span class="v">$63,640.20</span></div>
+            <div class="cf-row"><span class="k">Nueva cuota</span><span class="v">$693.50</span></div>
+            <div class="cf-row"><span class="k">Plazo extendido</span><span class="v">+24 meses</span></div>
+            <div class="cf-row"><span class="k">Estado</span><span class="v"><span class="badge ok">Al día</span></span></div>
+          </div>
+        </div>
+        <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-top:1.1rem;">La mora acumulada se capitaliza sobre el saldo, el plazo se extiende y se genera una tabla de amortización nueva desde cero — todo auditable, con el crédito original conservado en el historial para efectos contables y legales.</p>
+      </div>
+    </div>
+
+    <!-- Catálogo de productos de crédito -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Catálogo de productos de crédito</span>
+        <span class="ex-label">Crédito y Originación</span>
+      </div>
+      <div class="ex-body">
+        <table class="compare-sys">
+          <thead><tr><th>Producto</th><th>Tasa anual</th><th>Plazo máx.</th><th>Enganche mínimo</th><th>Sistema</th></tr></thead>
+          <tbody>
+            <tr class="highlight"><td><span class="sys-tag">Vivienda nueva</span></td><td>12.5% – 14.5%</td><td>240 meses</td><td>10%</td><td>Francés</td></tr>
+            <tr><td><span class="sys-tag">Lote</span></td><td>14.0% – 16.0%</td><td>96 meses</td><td>20%</td><td>Alemán</td></tr>
+            <tr><td><span class="sys-tag">Remodelación</span></td><td>15.0% – 17.0%</td><td>60 meses</td><td>0% (sin garantía hipotecaria)</td><td>Francés</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Capacidad de pago -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Capacidad de pago del cliente</span>
+        <span class="ex-label">M. Vargas Soto</span>
+      </div>
+      <div class="ex-body">
+        <div class="cf-row"><span class="k">Ingreso mensual comprobado</span><span class="v">$2,450.00</span></div>
+        <div class="cf-row"><span class="k">Otras deudas mensuales</span><span class="v">$180.00</span></div>
+        <div class="cf-row"><span class="k">Cuota propuesta</span><span class="v">$820.14</span></div>
+        <div class="cf-row"><span class="k">Relación cuota / ingreso</span><span class="v">33.5%</span></div>
+        <div class="progress-track"><span style="width:95.7%;"></span></div>
+        <div class="progress-caption"><span>33.5% del ingreso</span><span>límite de política: 35%</span></div>
+        <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-top:1rem;">Aprobado con margen ajustado. El sistema bloquea automáticamente cualquier crédito que supere el límite interno, sin necesidad de que un analista lo revise caso por caso.</p>
+      </div>
+    </div>
+
+    <!-- Impacto del enganche -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Impacto del enganche sobre la cuota</span>
+        <span class="ex-label">$65,000 · 13% anual · 180 meses</span>
+      </div>
+      <div class="ex-body">
+        <table class="compare-sys">
+          <thead><tr><th>Enganche</th><th>Monto financiado</th><th>Cuota mensual</th><th>Ahorro vs. 10%</th></tr></thead>
+          <tbody>
+            <tr><td><span class="sys-tag">10%</span></td><td>$58,500.00</td><td>$740.30</td><td>—</td></tr>
+            <tr class="highlight"><td><span class="sys-tag">20%</span></td><td>$52,000.00</td><td>$658.10</td><td style="color:var(--green);">−$82.20 / mes</td></tr>
+            <tr><td><span class="sys-tag">30%</span></td><td>$45,500.00</td><td>$575.80</td><td style="color:var(--green);">−$164.50 / mes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tasa mixta -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Tasa mixta — fija y luego variable</span>
+        <span class="ex-label">$58,900.00 · 180 meses</span>
+      </div>
+      <div class="ex-body">
+        <div class="info-cols">
+          <div class="info-col">
+            <h5>Meses 1 – 36 · Tasa fija 11.5%</h5>
+            <div class="cf-row"><span class="k">Cuota mensual</span><span class="v">$688.20</span></div>
+            <div class="cf-row"><span class="k">Saldo al mes 36</span><span class="v">$53,617.00</span></div>
+          </div>
+          <div class="info-col tint">
+            <h5>Meses 37 – 180 · Tasa variable (13.0% vigente)</h5>
+            <div class="cf-row"><span class="k">Nueva cuota</span><span class="v">$737.00</span></div>
+            <div class="cf-row"><span class="k">Variación</span><span class="v" style="color:var(--amber);">+$48.80 / mes</span></div>
+          </div>
+        </div>
+        <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-top:1rem;">El sistema recalcula automáticamente la cuota en el mes de corte, notifica al cliente con 30 días de anticipación y deja registrado el índice de referencia usado.</p>
+      </div>
+    </div>
+
+    <!-- Gracia total vs parcial -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Gracia total vs. gracia parcial</span>
+        <span class="ex-label">6 meses durante construcción</span>
+      </div>
+      <div class="ex-body">
+        <div class="before-after">
+          <div class="ba-col after">
+            <div class="ba-tag">Gracia parcial — paga solo interés</div>
+            <div class="cf-row"><span class="k">Pago mensual durante gracia</span><span class="v">$638.00</span></div>
+            <div class="cf-row"><span class="k">Saldo al terminar la gracia</span><span class="v">$58,900.00 <span class="sys-note" style="display:inline;">(sin cambio)</span></span></div>
+          </div>
+          <div class="ba-arrow">vs</div>
+          <div class="ba-col before">
+            <div class="ba-tag">Gracia total — no paga nada</div>
+            <div class="cf-row"><span class="k">Pago mensual durante gracia</span><span class="v">$0.00</span></div>
+            <div class="cf-row"><span class="k">Saldo al terminar la gracia</span><span class="v" style="color:var(--red);">$62,835.00 <span class="sys-note" style="display:inline;">(interés capitalizado)</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Periodicidad -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Periodicidad de pago — mensual vs. quincenal</span>
+        <span class="ex-label">Crédito NX-2024-0187</span>
+      </div>
+      <div class="ex-body">
+        <table class="compare-sys">
+          <thead><tr><th>Periodicidad</th><th>Cuotas</th><th>Valor por cuota</th><th>Total pagado</th></tr></thead>
+          <tbody>
+            <tr><td><span class="sys-tag">Mensual</span></td><td>180</td><td>$820.14</td><td>$147,625.20</td></tr>
+            <tr class="highlight"><td><span class="sys-tag">Quincenal</span></td><td>360</td><td>$404.83</td><td style="color:var(--green);">$145,738.80</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-top:1rem;">Pagar cada 15 días en vez de cada 30 amortiza capital más rápido — el ahorro de este ejemplo es de <strong style="color:var(--navy);">$1,886.40</strong> en intereses, con un plazo efectivo equivalente de 172 meses en lugar de 180.</p>
+      </div>
+    </div>
+
+    <!-- Historial de pagos -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Historial de pagos — últimos 12 meses</span>
+        <span class="ex-label">Ibarra Cruz, S.</span>
+      </div>
+      <div class="ex-body">
+        <div class="timeline">
+          <div class="chip ok"><span class="m">Ene</span>A tiempo</div>
+          <div class="chip ok"><span class="m">Feb</span>A tiempo</div>
+          <div class="chip warn"><span class="m">Mar</span>3 días</div>
+          <div class="chip ok"><span class="m">Abr</span>A tiempo</div>
+          <div class="chip ok"><span class="m">May</span>A tiempo</div>
+          <div class="chip ok"><span class="m">Jun</span>A tiempo</div>
+          <div class="chip crit"><span class="m">Jul</span>18 días</div>
+          <div class="chip ok"><span class="m">Ago</span>A tiempo</div>
+          <div class="chip ok"><span class="m">Sep</span>A tiempo</div>
+          <div class="chip warn"><span class="m">Oct</span>2 días</div>
+          <div class="chip ok"><span class="m">Nov</span>A tiempo</div>
+          <div class="chip ok"><span class="m">Dic</span>A tiempo</div>
+        </div>
+        <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-top:1rem;">9 de 12 pagos a tiempo, 2 con atraso leve y 1 mes con mora real — la base exacta que alimenta el score crediticio propio de la Fase 03.</p>
+      </div>
+    </div>
+
+    <!-- Liquidación anticipada -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Liquidación anticipada total</span>
+        <span class="ex-label">Crédito NX-2024-0187</span>
+      </div>
+      <div class="ex-body">
+        <div class="cf-row"><span class="k">Saldo insoluto</span><span class="v">$51,240.18</span></div>
+        <div class="cf-row"><span class="k">Interés no devengado descontado</span><span class="v" style="color:var(--green);">−$412.30</span></div>
+        <div class="cf-row"><span class="k">Monto a pagar hoy para cancelar</span><span class="v">$50,827.88</span></div>
+        <div class="cf-row"><span class="k">Cuotas restantes evitadas</span><span class="v">138</span></div>
+        <div class="cf-row"><span class="k">Total que se habría pagado</span><span class="v">$113,179.32</span></div>
+        <div class="cf-row"><span class="k">Ahorro en intereses futuros</span><span class="v" style="color:var(--green);">$62,351.44</span></div>
+      </div>
+    </div>
+
+    <!-- Refinanciamiento voluntario -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Refinanciamiento voluntario</span>
+        <span class="ex-label">Cliente con score mejorado</span>
+      </div>
+      <div class="ex-body">
+        <div class="before-after">
+          <div class="ba-col before">
+            <div class="ba-tag">Antes — tasa original</div>
+            <div class="cf-row"><span class="k">Tasa anual</span><span class="v">15.0%</span></div>
+            <div class="cf-row"><span class="k">Saldo restante</span><span class="v">$40,000.00</span></div>
+            <div class="cf-row"><span class="k">Cuota</span><span class="v">$717.90</span></div>
+          </div>
+          <div class="ba-arrow">→</div>
+          <div class="ba-col after">
+            <div class="ba-tag">Después — tasa mejorada</div>
+            <div class="cf-row"><span class="k">Tasa anual</span><span class="v">12.0%</span></div>
+            <div class="cf-row"><span class="k">Plazo restante</span><span class="v">96 meses</span></div>
+            <div class="cf-row"><span class="k">Nueva cuota</span><span class="v" style="color:var(--green);">$650.20</span></div>
+          </div>
+        </div>
+        <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-top:1.1rem;">Ahorro de <strong style="color:var(--navy);">$67.70</strong> al mes y aproximadamente <strong style="color:var(--navy);">$6,499.20</strong> en el total del plazo restante — el score crediticio propio identifica a estos clientes automáticamente como candidatos a refinanciar.</p>
+      </div>
+    </div>
+
+    <!-- Seguros asociados -->
+    <div class="example-block" style="margin-top:1.6rem;">
+      <div class="ex-head">
+        <span class="ex-title">Seguros asociados al crédito</span>
+        <span class="ex-label">Prorrateados en la cuota mensual</span>
+      </div>
+      <div class="ex-body">
+        <table class="compare-sys">
+          <thead><tr><th>Cliente</th><th>Saldo insoluto</th><th>Seguro de vida (0.024% mensual)</th><th>Seguro de daños (fijo)</th><th>Total seguros</th></tr></thead>
+          <tbody>
+            <tr><td><span class="sys-tag">Guzmán Solano</span></td><td>$51,240.18</td><td>$12.50</td><td>$7.50</td><td>$20.00</td></tr>
+            <tr class="highlight"><td><span class="sys-tag">Ibarra Cruz</span></td><td>$58,900.00</td><td>$14.14</td><td>$8.20</td><td>$22.34</td></tr>
+            <tr><td><span class="sys-tag">Delgado Nova</span></td><td>$12,400.00</td><td>$2.98</td><td>$5.00</td><td>$7.98</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-top:1rem;">El seguro de vida se recalcula cada mes sobre el saldo insoluto (baja junto con la deuda); el de daños se mantiene fijo según el valor de reconstrucción de la unidad.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================= -->
+  <!-- FASE 02 — ESTRUCTURA                                     -->
+  <!-- ======================================================= -->
+  <section class="fase screen" id="fase-02">
+    <div class="fase-header">
+      <div class="fase-num">02</div>
+      <div class="fase-titles">
+        <span class="fase-tag">Fase de implementación · Operación y control</span>
+        <h2>Estructura</h2>
+        <p>El esqueleto que sostiene el edificio bajo carga: cobranza, contabilidad y respaldo legal. Aquí se sostiene el flujo de caja cuando algún cliente se atrasa y sigue el negocio en pie.</p>
+      </div>
+    </div>
+
+    <div class="modules-grid">
+      <div class="module-card">
+        <div class="m-eyebrow">Módulo</div>
+        <h3>Cobranza y Cartera</h3>
+        <p>Aging de mora, recordatorios escalonados, reestructuración con recálculo del saldo insoluto y control de garantías.</p>
+        <div class="ai-tag"><b>IA</b> Prioriza a quién gestionar primero según probabilidad real de recuperación.</div>
+      </div>
+      <div class="module-card">
+        <div class="m-eyebrow">Módulo</div>
+        <h3>Contable y Financiero</h3>
+        <p>Contabilidad general integrada, conciliación bancaria y flujo de caja combinando cobranza + costos de obra.</p>
+        <div class="ai-tag"><b>IA</b> Proyección de flujo de caja con series de tiempo y estacionalidad de pagos.</div>
+      </div>
+      <div class="module-card">
+        <div class="m-eyebrow">Módulo</div>
+        <h3>Legal y Documental</h3>
+        <p>Contratos, promesas de compraventa, pagarés y firma electrónica, con alertas de vencimiento de trámites.</p>
+        <div class="ai-tag"><b>IA</b> Extracción automática de datos desde documentos escaneados (OCR + NLP).</div>
+      </div>
+    </div>
+
+    <div class="example-block">
+      <div class="ex-head">
+        <span class="ex-title">Ejemplo — Cartera y mora</span>
+        <span class="ex-label">Cobranza y Cartera</span>
+      </div>
+      <div class="ex-body">
+        <table class="cobranza">
+          <thead>
+            <tr><th>Cliente</th><th>Unidad</th><th>Saldo</th><th>Cuota</th><th>Días mora</th><th>Estado</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Delgado Nova, R.</td><td>Mirador · Lote 03</td><td>$41,200</td><td>$612</td><td>0</td><td><span class="badge ok">Al día</span></td></tr>
+            <tr><td>Ibarra Cruz, S.</td><td>Altavista · 4B</td><td>$58,900</td><td>$740</td><td>18</td><td><span class="badge warn">1–30 días</span></td></tr>
+            <tr><td>Molina Ortega, P.</td><td>Mirador · Lote 09</td><td>$36,750</td><td>$598</td><td>47</td><td><span class="badge late">31–60 días</span></td></tr>
+            <tr><td>Contreras Ríos, A.</td><td>Altavista · 2C</td><td>$62,300</td><td>$811</td><td>96</td><td><span class="badge crit">+60 días</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================= -->
+  <!-- FASE 03 — INSTALACIONES                                  -->
+  <!-- ======================================================= -->
+  <section class="fase screen" id="fase-03">
+    <div class="fase-header">
+      <div class="fase-num">03</div>
+      <div class="fase-titles">
+        <span class="fase-tag">Fase de implementación · Inteligencia artificial transversal</span>
+        <h2>Instalaciones</h2>
+        <p>Como la electricidad o la plomería en una casa terminada: la IA no es un cuarto aparte, corre por dentro de cada módulo ya construido en las fases 01 y 02.</p>
+      </div>
+    </div>
+
+    <div class="modules-grid">
+      <div class="module-card">
+        <div class="m-eyebrow">Capacidad IA</div>
+        <h3>Scoring crediticio propio</h3>
+        <p>Modelo entrenado con tu propio histórico de pagos, más preciso que reglas genéricas de mercado.</p>
+        <div class="ai-tag"><b>Aplica en</b> Crédito y Originación</div>
+      </div>
+      <div class="module-card">
+        <div class="m-eyebrow">Capacidad IA</div>
+        <h3>Predicción temprana de mora</h3>
+        <p>Detecta patrones de comportamiento de pago antes del primer atraso, no después.</p>
+        <div class="ai-tag"><b>Aplica en</b> Cobranza y Cartera</div>
+      </div>
+      <div class="module-card">
+        <div class="m-eyebrow">Capacidad IA</div>
+        <h3>Asistente conversacional de datos</h3>
+        <p>Gerencia pregunta en lenguaje natural y obtiene la respuesta directo del sistema, sin analista de por medio.</p>
+        <div class="ai-tag"><b>Aplica en</b> BI y Reportería</div>
+      </div>
+    </div>
+
+    <div class="example-block">
+      <div class="ex-head">
+        <span class="ex-title">Ejemplo — Panel de riesgo e IA aplicada</span>
+        <span class="ex-label">Instalaciones · IA</span>
+      </div>
+      <div class="ex-body">
+        <div class="ai-grid">
+          <div class="ai-panel">
+            <h4>Score crediticio — M. Vargas Soto</h4>
+            <div class="gauge-wrap">
+              <div class="gauge-num">742</div>
+              <div class="gauge-sub">RIESGO BAJO · sobre 850</div>
+            </div>
+          </div>
+
+          <div class="ai-panel">
+            <h4>Chatbot de precalificación</h4>
+            <div class="chat-bubble bot">Hola, soy el asistente de Nexus. ¿Para qué proyecto te interesa financiar tu vivienda?</div>
+            <div class="chat-bubble user">Casas Mirador, lote esquinero</div>
+            <div class="chat-bubble bot">Con un enganche del 20%, tu cuota estimada sería de $598/mes a 15 años.</div>
+          </div>
+
+          <div class="ai-panel">
+            <h4>Riesgo de mora — próximos 30 días</h4>
+            <div class="risk-row"><span class="rname">Molina P.</span><div class="risk-bar"><span class="high" style="width:74%"></span></div><span class="risk-pct">74%</span></div>
+            <div class="risk-row"><span class="rname">Ibarra S.</span><div class="risk-bar"><span style="width:41%"></span></div><span class="risk-pct">41%</span></div>
+            <div class="risk-row"><span class="rname">Delgado R.</span><div class="risk-bar"><span class="low" style="width:6%"></span></div><span class="risk-pct">6%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================= -->
+  <!-- FASE 04 — ENTREGA                                        -->
+  <!-- ======================================================= -->
+  <section class="fase screen" id="fase-04">
+    <div class="fase-header">
+      <div class="fase-num">04</div>
+      <div class="fase-titles">
+        <span class="fase-tag">Fase de implementación · Consolidación empresarial</span>
+        <h2>Entrega</h2>
+        <p>Los acabados finales que hacen habitable la empresa completa: gente, reportes ejecutivos e integraciones con el resto del ecosistema.</p>
+      </div>
+    </div>
+
+    <div class="modules-grid">
+      <div class="module-card">
+        <div class="m-eyebrow">Módulo</div>
+        <h3>RRHH y Nómina</h3>
+        <p>Personal fijo y cuadrillas por obra, control de asistencia en sitio con app offline-first.</p>
+        <div class="ai-tag"><b>IA</b> Estimación de cuadrilla necesaria según cronograma de obra activo.</div>
+      </div>
+      <div class="module-card">
+        <div class="m-eyebrow">Módulo</div>
+        <h3>BI y Reportería</h3>
+        <p>Dashboards de ventas, cartera vencida, avance de obra y rentabilidad por proyecto en un solo lugar.</p>
+        <div class="ai-tag"><b>IA</b> Consultas en lenguaje natural sobre cualquier dato del sistema.</div>
+      </div>
+      <div class="module-card">
+        <div class="m-eyebrow">Módulo</div>
+        <h3>Integraciones</h3>
+        <p>Pasarelas bancarias para conciliación automática, buró de crédito, firma y facturación electrónica.</p>
+        <div class="ai-tag"><b>IA</b> Conciliación asistida: empareja pagos ambiguos con la cuota correcta.</div>
+      </div>
+    </div>
+
+    <div class="example-block">
+      <div class="ex-head">
+        <span class="ex-title">Ejemplo — Panel ejecutivo</span>
+        <span class="ex-label">BI y Reportería</span>
+      </div>
+      <div class="ex-body">
+        <div class="bi-grid">
+          <div>
+            <h4 style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 .4rem;">Ventas por proyecto — unidades colocadas este trimestre</h4>
+            <div class="bar-chart">
+              <div class="bar amber" style="height:88%;"><span class="val">22</span></div>
+              <div class="bar" style="height:64%;"><span class="val">16</span></div>
+              <div class="bar" style="height:40%;"><span class="val">10</span></div>
+              <div class="bar" style="height:28%;"><span class="val">7</span></div>
+            </div>
+            <div class="bar-chart-labels">
+              <div>Mirador</div><div>Altavista</div><div>Los Robles</div><div>San Lino</div>
+            </div>
+
+            <div class="integrations">
+              <span>Banco Nacional API</span>
+              <span>Buró de Crédito</span>
+              <span>Firma Electrónica</span>
+              <span>Facturación Electrónica</span>
+            </div>
+          </div>
+
+          <div>
+            <h4 style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 .8rem;text-align:center;">Cartera total — al día vs. vencida</h4>
+            <div class="donut"><div class="donut-label">78%</div></div>
+            <div class="legend">
+              <span><i class="i-ok"></i>Al día</span>
+              <span><i class="i-bad"></i>Vencida</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer>
+    <div class="foot-row">
+      <div><strong>NEXUS INFINITY CORPORATION</strong><br>ERP · CRM · Inteligencia artificial para constructoras con crédito directo</div>
+      <div>PLANO: NX-ERP-2026 · REV 04 · Mockup de referencia — datos ilustrativos</div>
+    </div>
+  </footer>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const monto = $('monto'), tasa = $('tasa'), plazo = $('plazo'), gracia = $('gracia'), sistema = $('sistema');
+  const tasaVal = $('tasaVal'), plazoVal = $('plazoVal');
+  const outCuota = $('outCuota'), outInteres = $('outInteres'), outTotal = $('outTotal');
+  const amortBody = $('amortBody'), amortFootRow = $('amortFootRow');
+
+  const money = n => '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+
+  function calcular(){
+    const P = parseFloat(monto.value) || 0;
+    const anual = parseFloat(tasa.value) || 0;
+    const n = parseInt(plazo.value) || 1;
+    const g = Math.min(parseInt(gracia.value) || 0, n-1);
+    const i = (anual/100)/12; // tasa mensual compuesta
+
+    tasaVal.textContent = anual.toFixed(1) + '%';
+    plazoVal.textContent = n + ' meses';
+
+    let saldo = P;
+    let totalInteres = 0;
+    let filas = [];
+
+    // periodo de gracia: solo interes
+    for(let k=1; k<=g; k++){
+      const interes = saldo * i;
+      totalInteres += interes;
+      filas.push({n:k, si:saldo, interes, capital:0, cuota:interes, sf:saldo});
+    }
+
+    const nAmort = n - g;
+    if(sistema.value === 'frances'){
+      const cuotaFija = i === 0 ? P/nAmort : P * (i * Math.pow(1+i, nAmort)) / (Math.pow(1+i, nAmort) - 1);
+      for(let k=1; k<=nAmort; k++){
+        const interes = saldo * i;
+        const capital = cuotaFija - interes;
+        saldo = Math.max(saldo - capital, 0);
+        totalInteres += interes;
+        filas.push({n:g+k, si: (saldo+capital), interes, capital, cuota:cuotaFija, sf:saldo});
+      }
+      outCuota.textContent = money(cuotaFija);
+    } else {
+      const capitalFijo = P / nAmort;
+      for(let k=1; k<=nAmort; k++){
+        const interes = saldo * i;
+        const cuota = capitalFijo + interes;
+        saldo = Math.max(saldo - capitalFijo, 0);
+        totalInteres += interes;
+        filas.push({n:g+k, si:(saldo+capitalFijo), interes, capital:capitalFijo, cuota, sf:saldo});
+      }
+      outCuota.textContent = money(filas[g] ? filas[g].cuota : capitalFijo) + ' (1ª cuota, decrece)';
+    }
+
+    outInteres.textContent = money(totalInteres);
+    outTotal.textContent = money(P + totalInteres);
+
+    amortBody.innerHTML = '';
+    const visibles = filas.slice(0, 6);
+    visibles.forEach(f=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${f.n}</td><td>${money(f.si)}</td><td>${money(f.interes)}</td><td>${money(f.capital)}</td><td>${money(f.cuota)}</td><td>${money(f.sf)}</td>`;
+      amortBody.appendChild(tr);
+    });
+    if(filas.length > 6){
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td colspan="6" style="text-align:center;color:var(--ink-soft);font-style:italic;">… ${filas.length - 6} cuotas adicionales hasta liquidar el saldo …</td>`;
+      amortBody.appendChild(tr);
+    }
+    amortFootRow.innerHTML = `<td>Total</td><td></td><td>${money(totalInteres)}</td><td>${money(P)}</td><td>${money(P+totalInteres)}</td><td>$0.00</td>`;
+  }
+
+  [monto, tasa, plazo, gracia, sistema].forEach(el => el.addEventListener('input', calcular));
+  calcular();
+
+  // Sistema de pantallas: cada módulo/fase es una vista independiente.
+  // Al navegar se oculta la pantalla activa y se muestra la nueva —
+  // la página nunca hace scroll, solo cambia lo que está a la vista.
+  function actualizarNavActivo(screenId){
+    document.querySelectorAll('[data-goto]').forEach(a=>{
+      const destino = a.getAttribute('data-goto');
+      const esEsaPantalla = destino === screenId || document.getElementById(destino)?.closest('.screen')?.id === screenId;
+      a.classList.toggle('active', destino === screenId);
+    });
+  }
+
+  function irA(id){
+    const target = document.getElementById(id);
+    if(!target) return;
+
+    const pantalla = target.classList.contains('screen') ? target : target.closest('.screen');
+
+    if(pantalla && !pantalla.classList.contains('active')){
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      pantalla.classList.add('active');
+      actualizarNavActivo(pantalla.id);
+    }
+
+    if(target === pantalla){
+      // Es un cambio de pantalla completo: siempre arriba, nunca scroll largo.
+      window.scrollTo({top:0, left:0});
+    } else {
+      // Es un punto dentro de la pantalla ya activa (p. ej. el simulador):
+      // se permite un desplazamiento corto una vez la pantalla está a la vista.
+      requestAnimationFrame(() => target.scrollIntoView({behavior:'smooth', block:'start'}));
+    }
+  }
+
+  document.querySelectorAll('[data-goto]').forEach(link => {
+    link.addEventListener('click', () => irA(link.getAttribute('data-goto')));
+    link.addEventListener('keydown', e => {
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        irA(link.getAttribute('data-goto'));
+      }
+    });
+  });
+
+  actualizarNavActivo('home');
+
+  // ---------- Dashboard Ejecutivo: KPIs totalmente configurables ----------
+  (function(){
+    const grid = document.getElementById('kpiGrid');
+    const config = document.getElementById('kpiConfig');
+    if(!grid || !config) return;
+
+    const tiles = Array.from(grid.querySelectorAll('.kpi-tile'));
+    tiles.forEach(tile => {
+      const key = tile.getAttribute('data-kpi');
+      const label = tile.querySelector('.k-label').textContent;
+
+      const wrap = document.createElement('label');
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = true;
+      checkbox.addEventListener('change', () => {
+        tile.classList.toggle('hidden', !checkbox.checked);
+      });
+      wrap.appendChild(checkbox);
+      wrap.appendChild(document.createTextNode(label));
+      config.appendChild(wrap);
+    });
+  })();
+})();
+</script>
+
+</body>
+</html>
